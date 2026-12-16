@@ -3,12 +3,26 @@
 
 # 16.12.26
 
+### **Hand-Drawn Rough-Edged Squircle Initiative Details Modal**
+- **Squircle Clip & Aligned Sketchy SVG Frame ([`index.html`](index.html#L723-L826), [`index.css`](index.css#L3724-L4080))**:
+  - Wrapped modal banner and body inside `.initiative-modal-surface` clipped with `#squircle-clip` (`1:1` squircle proportions via `width: min(92vw, 88vh, 620px); height: min(92vw, 88vh, 620px);` on desktop, `min(94vw, 88vh, 430px)` on mobile) so the modal matches the squircle buttons and comfortably fits all platform links inside the border.
+  - Placed `.initiative-modal-sketch-frame` (`viewBox="0 0 100 100"`) outside the clipped surface inside `.initiative-modal-dialog` using the exact squircle path coordinates (`M 15,15 Q 50,0 85,15 ...`) with `vector-effect="non-scaling-stroke"` and `#sketch-rough-edge` (`feTurbulence` + `feDisplacementMap`) so the double ink border aligns flush with the squircle edge without being clipped.
+  - Moved `#closeInitiativeModalBtn` (`.initiative-modal-close-btn`) outside `.initiative-modal-surface` directly under `.initiative-modal-dialog` with `z-index: 10` so it renders above both the squircle clip and `.initiative-modal-sketch-frame` without being clipped.
+  - Updated `.initiative-modal-icon`, `.initiative-modal-category`, `.initiative-website-btn`, and `.initiative-platform-pill` with casual hand-drawn asymmetric `border-radius` values, and shifted banner/body insets downward and inward (`height: 184px; padding: 64px 96px 14px;` banner, `padding: 14px 82px 64px;` body) so top and side elements stay clear of the squircle curves.
+
+### **Remove Light Theme & Replace Theme Toggle with GitHub Org Link**
+- **Navbar GitHub Organization Link ([`index.html`](index.html#L50-L54), [`index.css`](index.css#L259-L277))**:
+  - Replaced `#themeToggle` (moon/sun toggle button) in `.nav-actions` with `.nav-github-link`, linking directly to `https://github.com/oU1TS` (`target="_blank" rel="noopener noreferrer"`).
+- **Light Theme Removal ([`index.js`](index.js), [`index.css`](index.css))**:
+  - Removed `initThemeSwitcher()` and its `initApp()` invocation from [`index.js`](index.js).
+  - Removed all 54 `body.light-mode` rule blocks and `.sun-icon` / `.moon-icon` toggle styles from [`index.css`](index.css), standardizing the site on the dark theme.
+
 ### **Clustered Floating Initiative Buttons (Infinite Scroll Removal)**
 - **Removed Infinite Scroller ([`index.html`](index.html#L122-L126), [`index.css`](index.css#L717-L840), [`index.js`](index.js))**:
   - Removed `#prevArrow`, `#nextArrow`, `.projects-scroll-wrapper`, `.projects-grid-container`, `initInfiniteScroller()`, 3x grid item cloning, and blank cell padding.
 - **Clustered Radial Floating Grid ([`index.js`](index.js#L414-L577), [`index.css`](index.css#L717-L950), [`index.css`](index.css#L1215-L1275))**:
   - Added shared `fetchEcosystemData()` so `renderProjectsGrid()` and `initEcosystemTree()` reuse a single `json/ecosystem.json` fetch.
-  - Removed the `max-width: 1000px` constraint on `#projects` (`max-width: none`) and expanded `.projects-section-container` on desktop (`width: 100%; max-width: 1920px;`), rendering each 1st-layer node from `json/ecosystem.json` as a `.project-cluster` inside `.projects-clusters-grid` with tighter vertical spacing (`gap: 14px 48px` on desktop, `12px 24px` on mobile) and variable offsets (`--single-ox`, `--single-oy` via `singleOffsets`) for standalone 1st-layer buttons so they do not look duplicated.
+  - Removed the `max-width: 1000px` constraint on `#projects` (`max-width: none`) and expanded `.projects-section-container` on desktop (`width: 100%; max-width: 1920px;`), rendering each 1st-layer node from `json/ecosystem.json` as a `.project-cluster` inside `.projects-clusters-grid` with compact vertical row spacing (`gap: 4px 44px` on desktop, `4px 22px` on mobile, and tightened cluster heights) and variable offsets (`--single-ox`, `--single-oy` via `singleOffsets`) for standalone 1st-layer buttons so they do not look duplicated.
   - Added a slow, staggered `clusterFloat` animation (`--float-duration` / `--float-delay`) on `.project-cluster` (pausing on hover and respecting `prefers-reduced-motion`).
   - Assigned random dimmed solid colors (`clusterSolidColors` via `--squircle-solid-bg` and `.has-solid-bg::before`) to floating buttons that have no background image.
   - Placed 1st-layer nodes at the cluster center (`.project-cell.is-center`) and radially positioned their 2nd-layer child nodes (`.project-cell.is-child`) around the center, connected via dimmed SVG dashed paths (`.cluster-paths` / `.cluster-path-line`) that subtly brighten on cluster hover.

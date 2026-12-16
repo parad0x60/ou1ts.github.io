@@ -539,15 +539,15 @@ async function renderProjectsGrid() {
             } else {
                 cluster.className = 'project-cluster has-children';
                 if (children.length === 1) {
-                    cluster.style.setProperty('--cluster-w', '250px');
-                    cluster.style.setProperty('--cluster-h', '210px');
-                    cluster.style.setProperty('--cluster-w-sm', '210px');
-                    cluster.style.setProperty('--cluster-h-sm', '176px');
+                    cluster.style.setProperty('--cluster-w', '246px');
+                    cluster.style.setProperty('--cluster-h', '186px');
+                    cluster.style.setProperty('--cluster-w-sm', '206px');
+                    cluster.style.setProperty('--cluster-h-sm', '160px');
                 } else if (children.length === 2) {
-                    cluster.style.setProperty('--cluster-w', '320px');
-                    cluster.style.setProperty('--cluster-h', '230px');
-                    cluster.style.setProperty('--cluster-w-sm', '260px');
-                    cluster.style.setProperty('--cluster-h-sm', '192px');
+                    cluster.style.setProperty('--cluster-w', '310px');
+                    cluster.style.setProperty('--cluster-h', '204px');
+                    cluster.style.setProperty('--cluster-w-sm', '252px');
+                    cluster.style.setProperty('--cluster-h-sm', '174px');
                 }
 
                 const positions = getClusterChildPositions(children.length);
@@ -1165,27 +1165,6 @@ function ensureGuidesInitialized() {
     }
 
     renderGuidesPage();
-}
-
-// Light/Dark Theme Switcher
-function initThemeSwitcher() {
-    const themeToggle = document.getElementById('themeToggle');
-    if (!themeToggle) return;
-
-    // Load preference
-    const savedTheme = localStorage.getItem('theme') || 'dark';
-    if (savedTheme === 'light') {
-        document.body.classList.add('light-mode');
-    } else {
-        document.body.classList.remove('light-mode');
-    }
-
-    // Toggle on click
-    themeToggle.addEventListener('click', () => {
-        document.body.classList.toggle('light-mode');
-        const theme = document.body.classList.contains('light-mode') ? 'light' : 'dark';
-        localStorage.setItem('theme', theme);
-    });
 }
 
 // Parallax movement for background elements on mouse hover
@@ -2179,7 +2158,6 @@ function initApp() {
     createFloatingElements();
     initInitiativeDetailModal();
     initNavigation();
-    initThemeSwitcher();
     initParallax();
     initCustomDropdowns();
     updateAggregateMetricsDisplay();

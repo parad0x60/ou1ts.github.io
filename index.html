@@ -48,10 +48,10 @@
             </div>
 
             <div class="nav-actions">
-                <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
-                    <i class="fa-regular fa-moon moon-icon" style="font-size: 1.25rem;"></i>
-                    <i class="fa-regular fa-sun sun-icon" style="font-size: 1.25rem;"></i>
-                </button>
+                <a href="https://github.com/oU1TS" target="_blank" rel="noopener noreferrer" class="nav-github-link"
+                    aria-label="oU1TS GitHub Organization" title="oU1TS on GitHub">
+                    <i class="fa-brands fa-github" style="font-size: 1.25rem;" aria-hidden="true"></i>
+                </a>
 
                 <!-- Hamburger button for mobile displays -->
                 <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
@@ -725,38 +725,46 @@
         role="dialog" aria-labelledby="initiativeModalTitle">
         <div class="initiative-modal-backdrop" id="initiativeModalBackdrop"></div>
         <div class="initiative-modal-dialog">
-            <div class="initiative-modal-banner" id="initiativeModalBanner">
-                <div class="initiative-modal-banner-overlay"></div>
-                <button type="button" class="initiative-modal-close-btn" id="closeInitiativeModalBtn"
-                    aria-label="Close initiative details">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-                <div class="initiative-modal-banner-content">
-                    <div class="initiative-modal-icon" id="initiativeModalIcon">
-                        <i class="fa-solid fa-globe"></i>
+            <button type="button" class="initiative-modal-close-btn" id="closeInitiativeModalBtn"
+                aria-label="Close initiative details">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="initiative-modal-surface">
+                <div class="initiative-modal-banner" id="initiativeModalBanner">
+                    <div class="initiative-modal-banner-overlay"></div>
+                    <div class="initiative-modal-banner-content">
+                        <div class="initiative-modal-icon" id="initiativeModalIcon">
+                            <i class="fa-solid fa-globe"></i>
+                        </div>
+                        <span class="initiative-modal-category" id="initiativeModalCategory">Initiative</span>
                     </div>
-                    <span class="initiative-modal-category" id="initiativeModalCategory">Initiative</span>
                 </div>
-            </div>
 
-            <div class="initiative-modal-body">
-                <h3 class="initiative-modal-title" id="initiativeModalTitle">Initiative Name</h3>
-                <p class="initiative-modal-motto" id="initiativeModalMotto"></p>
-                <p class="initiative-modal-desc" id="initiativeModalDesc"></p>
+                <div class="initiative-modal-body">
+                    <h3 class="initiative-modal-title" id="initiativeModalTitle">Initiative Name</h3>
+                    <p class="initiative-modal-motto" id="initiativeModalMotto"></p>
+                    <p class="initiative-modal-desc" id="initiativeModalDesc"></p>
 
-                <div class="initiative-modal-links-section">
-                    <div class="initiative-modal-website-wrap" id="initiativeModalWebsiteWrap">
-                        <!-- Website link populated dynamically by JS -->
-                    </div>
+                    <div class="initiative-modal-links-section">
+                        <div class="initiative-modal-website-wrap" id="initiativeModalWebsiteWrap">
+                            <!-- Website link populated dynamically by JS -->
+                        </div>
 
-                    <div class="initiative-platforms-block">
-                        <span class="initiative-platforms-label">Related Platforms</span>
-                        <div class="initiative-modal-platforms" id="initiativeModalPlatforms">
-                            <!-- Facebook, Discord, WhatsApp links populated dynamically by JS -->
+                        <div class="initiative-platforms-block">
+                            <span class="initiative-platforms-label">Related Platforms</span>
+                            <div class="initiative-modal-platforms" id="initiativeModalPlatforms">
+                                <!-- Facebook, Discord, WhatsApp links populated dynamically by JS -->
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
+            <svg class="initiative-modal-sketch-frame" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <path class="sketch-stroke-primary" vector-effect="non-scaling-stroke" filter="url(#sketch-rough-edge)"
+                    d="M 15,15 Q 50,0 85,15 Q 100,50 85,85 Q 50,100 15,85 Q 0,50 15,15 Z" />
+                <path class="sketch-stroke-secondary" vector-effect="non-scaling-stroke" filter="url(#sketch-rough-edge)"
+                    d="M 15.6,14.4 Q 50.4,0.8 84.5,15.5 Q 99.2,50.3 84.6,84.6 Q 49.7,99.3 15.4,84.5 Q 0.7,49.8 15.6,14.4 Z" />
+            </svg>
         </div>
     </div>
 
@@ -792,12 +800,20 @@
     </div>
 
 
-    <!-- SVG Squircle clip-path container -->
+    <!-- SVG Squircle clip-path & hand-drawn rough edge filter container -->
     <svg width="0" height="0" style="position: absolute;">
         <defs>
             <clipPath id="squircle-clip" clipPathUnits="objectBoundingBox">
                 <path d="M 0.15,0.15 Q 0.5,0 0.85,0.15 Q 1,0.5 0.85,0.85 Q 0.5,1 0.15,0.85 Q 0,0.5 0.15,0.15 Z" />
             </clipPath>
+            <clipPath id="squircle-rough-clip" clipPathUnits="objectBoundingBox">
+                <path
+                    d="M 0.12,0.12 C 0.28,0.02 0.42,0.008 0.52,0.005 C 0.66,0.012 0.78,0.035 0.88,0.12 C 0.965,0.24 0.992,0.38 0.995,0.51 C 0.99,0.66 0.96,0.79 0.88,0.88 C 0.75,0.965 0.62,0.992 0.49,0.995 C 0.34,0.988 0.21,0.96 0.12,0.88 C 0.035,0.75 0.008,0.61 0.005,0.48 C 0.01,0.33 0.04,0.21 0.12,0.12 Z" />
+            </clipPath>
+            <filter id="sketch-rough-edge" x="-10%" y="-10%" width="120%" height="120%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="7" result="noise" />
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
         </defs>
     </svg>
 

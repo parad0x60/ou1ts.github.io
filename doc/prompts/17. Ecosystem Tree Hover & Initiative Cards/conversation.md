@@ -480,15 +480,454 @@ Applying variable transform offsets via custom properties to individual single-b
 
 </details>
 
+### 🤖 Assistant Response
+
+Updated [index.css](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.css) and [index.js](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.js) to tighten vertical spacing and give standalone 1st-layer buttons varied placements:
+
+1. **Reduced Vertical Gaps ([index.css](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.css#L724-L732), [index.css](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.css#L1230-L1242))**:
+   - Reduced `.projects-clusters-grid` vertical gap from `44px` to `14px` on desktop (`gap: 14px 48px; padding: 20px 8px 10px;`) and from `28px` to `12px` on mobile (`gap: 12px 24px; padding: 16px 0 8px;`).
+2. **Variable Placements for Single 1st-Layer Buttons ([index.js](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.js#L512-L536), [index.css](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.css#L761-L768))**:
+   - Added `singleOffsets` in `renderProjectsGrid()` to assign distinct `--single-ox` / `--single-oy` offsets to each `.project-cluster.is-single` button (scaled by `0.55` on mobile) so standalone nodes sit organically rather than in identical grid positions.
+3. **Changelog & Session Archive**:
+   - Updated [doc/history.md](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/doc/history.md) and synced [doc/prompts/17. Ecosystem Tree Hover & Initiative Cards/](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/doc/prompts/17.%20Ecosystem%20Tree%20Hover%20%26%20Initiative%20Cards/).
+
+---
+
+### Session Summary & Suggested Commit Message
+
+**Session Summary (`doc/prompts/17. Ecosystem Tree Hover & Initiative Cards/`)**:
+- Replaced the infinite-scroll initiatives grid with radial floating clusters centered on 1st-layer ecosystem nodes and surrounded by 2nd-layer child nodes with dimmed SVG paths, slow staggered floating animation, iconless bottom-aligned titles, and random dimmed solid fills for imageless buttons.
+- Removed the `#projects` `max-width: 1000px` cap, reduced vertical cluster grid gaps (`14px` desktop / `12px` mobile), and added variable `--single-ox` / `--single-oy` offsets for standalone 1st-layer buttons.
+- Converted the Current Ecosystem Structure tree's 2nd-layer branches to a hover/focus-triggered side-by-side floating panel.
+- Updated `doc/history.md` (`# 16.12.26`) and archived the session in `doc/prompts/17. Ecosystem Tree Hover & Initiative Cards/`.
+
+**Suggested Git Commit Message**:
+```text
+ui: tighten cluster grid vertical gaps and vary single-button placements
+
+- Reduce .projects-clusters-grid vertical gap to 14px (desktop) and 12px (mobile)
+- Add singleOffsets (--single-ox, --single-oy) in renderProjectsGrid() for organic standalone 1st-layer button placement
+- Update doc/history.md (# 16.12.26) and archive session in doc/prompts/17. Ecosystem Tree Hover & Initiative Cards/
+```
+
+## Turn 7
+
+### 👤 User
+
+<USER_REQUEST>
+remove the light theme and theme changer toggle button. replace that button with a github icon with a redirect link to oU1TS org.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-12-16T22:50:05+06:00.
+
+The user's current state is as follows:
+Other open documents:
+- d:\GitHub\[oU1TS]\ou1ts.github.io\index.css (LANGUAGE_UNSPECIFIED)
+- d:\GitHub\[oU1TS]\ou1ts.github.io\index.html (LANGUAGE_UNSPECIFIED)
+- d:\GitHub\[oU1TS]\ou1ts.github.io\index.js (LANGUAGE_UNSPECIFIED)
+</ADDITIONAL_METADATA>
+
+### 🧠 AI Thinking
+
+<details>
+<summary>Click to expand internal reasoning</summary>
+
+Markup targets theme toggle element for replacement. Swapping the button container with a direct anchor pointing to the specified repository organization while retaining visual consistency requires matching existing class structures.
+
+
+
+</details>
+
+### 🤖 Assistant Response
+
+Removed the light theme and replaced the theme toggle button with a GitHub organization link:
+
+1. **Navbar GitHub Org Link ([index.html](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.html#L50-L54), [index.css](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.css#L259-L277))**:
+   - Replaced `#themeToggle` in `.nav-actions` with `.nav-github-link` (`<a href="https://github.com/oU1TS" target="_blank" rel="noopener noreferrer">`) displaying the GitHub icon (`fa-brands fa-github`).
+2. **Light Theme Removal ([index.js](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.js), [index.css](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.css))**:
+   - Removed `initThemeSwitcher()` and its call in `initApp()` from [index.js](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.js).
+   - Removed all 54 `body.light-mode` CSS blocks and `.theme-toggle` / `.sun-icon` / `.moon-icon` rules from [index.css](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.css) (verified 0 remaining `light-mode` references and balanced braces).
+3. **Changelog & Session Archive**:
+   - Updated [doc/history.md](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/doc/history.md) and synced [doc/prompts/17. Ecosystem Tree Hover & Initiative Cards/](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/doc/prompts/17.%20Ecosystem%20Tree%20Hover%20%26%20Initiative%20Cards/).
+
+---
+
+### Session Summary & Suggested Commit Message
+
+**Session Summary (`doc/prompts/17. Ecosystem Tree Hover & Initiative Cards/`)**:
+- Removed the light theme (`initThemeSwitcher()` and 54 `body.light-mode` CSS blocks) and replaced `#themeToggle` with `.nav-github-link` pointing to `https://github.com/oU1TS`.
+- Replaced the infinite-scroll initiatives grid with full-width radial floating clusters centered on 1st-layer ecosystem nodes and surrounded by 2nd-layer child nodes with dimmed SVG paths, slow staggered floating animation, tighter vertical gaps, variable single-button placements, iconless bottom-aligned titles, and random dimmed solid fills for imageless buttons.
+- Converted the Current Ecosystem Structure tree's 2nd-layer branches to a hover/focus-triggered side-by-side floating panel.
+- Updated `doc/history.md` (`# 16.12.26`) and archived the session in `doc/prompts/17. Ecosystem Tree Hover & Initiative Cards/`.
+
+**Suggested Git Commit Message**:
+```text
+ui: remove light theme and replace theme toggle with oU1TS GitHub org link
+
+- Replace #themeToggle in index.html with .nav-github-link pointing to https://github.com/oU1TS
+- Remove initThemeSwitcher() and its initApp() call from index.js
+- Remove .theme-toggle, .sun-icon/.moon-icon, and all 54 body.light-mode CSS blocks from index.css
+- Update doc/history.md (# 16.12.26) and archive session in doc/prompts/17. Ecosystem Tree Hover & Initiative Cards/
+```
+
+## Turn 8
+
+### 👤 User
+
+<USER_REQUEST>
+reduce vertical gap between the grid rows 
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-12-16T22:56:17+06:00.
+
+The user's current state is as follows:
+Other open documents:
+- d:\GitHub\[oU1TS]\ou1ts.github.io\index.css (LANGUAGE_UNSPECIFIED)
+- d:\GitHub\[oU1TS]\ou1ts.github.io\index.html (LANGUAGE_UNSPECIFIED)
+- d:\GitHub\[oU1TS]\ou1ts.github.io\index.js (LANGUAGE_UNSPECIFIED)
+</ADDITIONAL_METADATA>
+
+### 🧠 AI Thinking
+
+<details>
+<summary>Click to expand internal reasoning</summary>
+
+Initial hypothesis assumed standard grid spacing caused the vertical gap. Re-evaluating `index.css`: the flex container applies a vertical gap of `14px` alongside a horizontal one of `48px`. Mixing different heights of elements (`330px` versus `136px`) within the same wrapped row forces the flex container to stretch or misalign items relative to the row's total height rather than the individual item heights.
+
+`align-items: center` forces massive vertical whitespace because single-node elements align against the taller multi-node clusters. Reducing container height dimensions combined with shrinking `row-gap` from `14px` to `4px` directly mitigates the excessive spacing. Recalculating child positioning coordinates ensures node distribution stays safely within bounds without clipping or unwanted overlap.
+
+
+
+</details>
+
+### 🤖 Assistant Response
+
+Further reduced the vertical gap between cluster grid rows in [index.css](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.css) and [index.js](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.js):
+
+- **Tighter Row Gaps ([index.css](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.css#L675-L683), [index.css](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.css#L1154-L1172))**: Reduced `.projects-clusters-grid` vertical gap to `4px` (`gap: 4px 44px; padding: 16px 8px 8px;` on desktop, `gap: 4px 22px; padding: 12px 0 6px;` on mobile).
+- **Compact Cluster Heights ([index.css](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.css#L714-L726), [index.js](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.js#L541-L552))**: Tightened `.project-cluster.has-children` default height (`280px` desktop / `236px` mobile), 1-child and 2-child cluster heights (`186px` and `204px` desktop; `160px` and `174px` mobile), and `.project-cluster.is-single` height (`124px` desktop / `96px` mobile) so rows pack closely together.
+- **Changelog & Session Archive**: Updated [doc/history.md](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/doc/history.md) and synced [doc/prompts/17. Ecosystem Tree Hover & Initiative Cards/](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/doc/prompts/17.%20Ecosystem%20Tree%20Hover%20%26%20Initiative%20Cards/).
+
+---
+
+### Session Summary & Suggested Commit Message
+
+**Session Summary (`doc/prompts/17. Ecosystem Tree Hover & Initiative Cards/`)**:
+- Reduced vertical row spacing across `.projects-clusters-grid` (`4px` row gap and tighter cluster box heights).
+- Removed the light theme and replaced `#themeToggle` with `.nav-github-link` pointing to `https://github.com/oU1TS`.
+- Replaced the infinite-scroll initiatives grid with full-width radial floating clusters centered on 1st-layer ecosystem nodes and surrounded by 2nd-layer child nodes with dimmed SVG paths, slow staggered floating animation, variable single-button placements, iconless bottom-aligned titles, and random dimmed solid fills for imageless buttons.
+- Converted the Current Ecosystem Structure tree's 2nd-layer branches to a hover/focus-triggered side-by-side floating panel.
+- Updated `doc/history.md` (`# 16.12.26`) and archived the session in `doc/prompts/17. Ecosystem Tree Hover & Initiative Cards/`.
+
+**Suggested Git Commit Message**:
+```text
+ui: tighten vertical row gap and cluster heights in initiative grid
+
+- Reduce .projects-clusters-grid row-gap to 4px on desktop and mobile
+- Compact .project-cluster.has-children and .is-single heights in index.css and index.js
+- Update doc/history.md (# 16.12.26) and archive session in doc/prompts/17. Ecosystem Tree Hover & Initiative Cards/
+```
+
+## Turn 9
+
+### 👤 User
+
+<USER_REQUEST>
+make the details modal clicking after each button shaped like squircles similar to the buttons. make the style rugh around the edges, looking like casual handdrawn designs.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-12-16T22:58:09+06:00.
+
+The user's current state is as follows:
+Other open documents:
+- d:\GitHub\[oU1TS]\ou1ts.github.io\index.css (LANGUAGE_UNSPECIFIED)
+- d:\GitHub\[oU1TS]\ou1ts.github.io\index.html (LANGUAGE_UNSPECIFIED)
+- d:\GitHub\[oU1TS]\ou1ts.github.io\index.js (LANGUAGE_UNSPECIFIED)
+</ADDITIONAL_METADATA>
+
+### 🧠 AI Thinking
+
+<details>
+<summary>Click to expand internal reasoning</summary>
+
+Targeting the initiative details modal for a hand-drawn squircle aesthetic to match existing button styling. Initial thought was applying the existing clip path directly, but the jagged, casual edge requirement necessitates a custom rough border implementation rather than a clean geometric mask.
+
+Standard geometric clipping masks fail to capture the desired organic look. Introducing a slight Bézier wobble to the clip path creates an irregular contour, while pairing it with an SVG filter effect and displaced sketchy strokes generates a genuine hand-drawn ink border aesthetic.
+
+Isolating the displacement filter strictly to the SVG frame preserves text legibility while maintaining organic edges. Squircle geometry risks clipping absolute-positioned close elements, requiring inward positional offsets to clear the curved corner boundaries.
+
+
+
+</details>
+
+### 🧠 AI Thinking
+
+<details>
+<summary>Click to expand internal reasoning</summary>
+
+Mass modifications inadvertently altered multiple border-radius declarations across the stylesheet. Reverting those unintended changes to restrict updates strictly to the target button and pill rules.
+
+
+
+</details>
+
+### 🤖 Assistant Response
+
+Styled `#initiativeDetailModal` as a casual, hand-drawn, rough-edged squircle matching the floating buttons:
+
+1. **Rough Squircle Clip & Hand-Drawn SVG Frame ([index.html](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.html#L724-L815), [index.css](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.css#L3724-L3900))**:
+   - Added `#squircle-rough-clip` (an organic asymmetric squircle `<clipPath>`) and `#sketch-rough-edge` (`feTurbulence` + `feDisplacementMap` SVG filter) in [index.html](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.html).
+   - Applied `#squircle-rough-clip` to `.initiative-modal-dialog` (`width: min(92vw, 480px); min-height: 460px;`) and overlaid `.initiative-modal-sketch-frame` with two displaced sketchy strokes (`.sketch-stroke-primary` and dashed `.sketch-stroke-secondary`) for a rough hand-drawn ink edge.
+2. **Cohesive Sketchy Controls & Safe Insets ([index.css](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.css#L3815-L4068))**:
+   - Applied asymmetric hand-drawn `border-radius` to `.initiative-modal-close-btn`, `.initiative-modal-icon`, `.initiative-modal-category`, `.initiative-website-btn`, and `.initiative-platform-pill`.
+   - Adjusted banner, close button, and body padding on both desktop and mobile (`<= 576px`) so all content stays comfortably inside the squircle curves.
+3. **Changelog & Session Archive**:
+   - Updated [doc/history.md](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/doc/history.md) and synced [doc/prompts/17. Ecosystem Tree Hover & Initiative Cards/](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/doc/prompts/17.%20Ecosystem%20Tree%20Hover%20%26%20Initiative%20Cards/).
+
+---
+
+### Session Summary & Suggested Commit Message
+
+**Session Summary (`doc/prompts/17. Ecosystem Tree Hover & Initiative Cards/`)**:
+- Styled `#initiativeDetailModal` with `#squircle-rough-clip`, `#sketch-rough-edge` SVG turbulence displacement, sketchy double ink strokes, and asymmetric hand-drawn border radii across its controls.
+- Replaced the infinite-scroll initiatives grid with full-width radial floating clusters centered on 1st-layer ecosystem nodes and surrounded by 2nd-layer child nodes with dimmed SVG paths, slow staggered floating animation, compact vertical gaps, variable single-button placements, iconless bottom-aligned titles, and random dimmed solid fills for imageless buttons.
+- Converted the Current Ecosystem Structure tree's 2nd-layer branches to a hover/focus-triggered side-by-side floating panel, removed the light theme, and replaced `#themeToggle` with `.nav-github-link` pointing to `https://github.com/oU1TS`.
+- Updated `doc/history.md` (`# 16.12.26`) and archived the session in `doc/prompts/17. Ecosystem Tree Hover & Initiative Cards/`.
+
+**Suggested Git Commit Message**:
+```text
+ui: style initiative details modal as rough hand-drawn squircle
+
+- Add #squircle-rough-clip and #sketch-rough-edge SVG filter in index.html
+- Apply squircle clip-path and displaced double-stroke .initiative-modal-sketch-frame to .initiative-modal-dialog
+- Add casual asymmetric hand-drawn border-radius and safe squircle insets to modal controls and pills
+- Update doc/history.md (# 16.12.26) and archive session in doc/prompts/17. Ecosystem Tree Hover & Initiative Cards/
+```
+
+## Turn 10
+
+### 👤 User
+
+<USER_REQUEST>
+the class="initiative-modal-dialog" shape is not squircle, and class="initiative-modal-sketch-frame" is not properly placed on the border of class="initiative-modal-dialog"
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-12-16T23:05:07+06:00.
+
+The user's current state is as follows:
+Other open documents:
+- d:\GitHub\[oU1TS]\ou1ts.github.io\index.css (LANGUAGE_UNSPECIFIED)
+- d:\GitHub\[oU1TS]\ou1ts.github.io\index.html (LANGUAGE_UNSPECIFIED)
+- d:\GitHub\[oU1TS]\ou1ts.github.io\index.js (LANGUAGE_UNSPECIFIED)
+</ADDITIONAL_METADATA>
+
+### 🧠 AI Thinking
+
+<details>
+<summary>Click to expand internal reasoning</summary>
+
+Mismatched clip path definitions explain the failure to render proper squircles on the modal elements. Comparing the coordinate points in `#squircle-clip` with the dimensions of `#squircle-rough-clip` reveals that the aspect ratio constraints required for the path data are missing from the non-square containers. Adjusting the clipping paths to scale relative to bounding boxes should fix the geometry distortion.
+
+Divergent path data between the clip definition and the sketch frame causes severe misalignment, mixing quadratic curves with inconsistent control points. Enforcing a strict 1:1 aspect ratio on the modal dialog resolves the non-square geometry conflict, but scaling constraints limit layout flexibility. Adjusting the viewBox and path coordinates to align mathematically guarantees the rough stroke matches the container boundary.
+
+Enforcing a strict aspect ratio on the modal dialog forces correct scaling, but clipping the outer container strips away the sketch border frame. Separating the layout into an unclipped outer wrapper holding a clipped inner surface and a top-level sketch frame resolves the border clipping conflict while maintaining precise geometry.
+
+
+
+</details>
+
+### 🧠 AI Thinking
+
+<details>
+<summary>Click to expand internal reasoning</summary>
+
+Icon class requires correction from rocket to globe variant. Modal padding layout parameters need geometric verification to prevent squircle corner clipping on close controls and typography.
+
+
+
+</details>
+
+### 🤖 Assistant Response
+
+Fixed both the squircle proportions and the alignment of `.initiative-modal-sketch-frame`:
+
+1. **True `1:1` Squircle Shape ([index.html](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.html#L727-L768), [index.css](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.css#L3744-L3772))**:
+   - Moved `clip-path: url(#squircle-clip)` onto a new inner `.initiative-modal-surface` wrapper inside `.initiative-modal-dialog`, and enforced `1:1` squircle dimensions (`width: min(92vw, 500px); height: min(92vw, 500px);` on desktop, `min(94vw, 400px)` on mobile) so the modal matches the exact squircle geometry of the floating buttons.
+2. **Border-Aligned Rough Hand-Drawn Frame ([index.html](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.html#L769-L775), [index.css](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.css#L3774-L3797))**:
+   - Placed `.initiative-modal-sketch-frame` (`viewBox="0 0 100 100"`) outside `.initiative-modal-surface` (unclipped) using the exact same `M 15,15 Q 50,0 85,15 ...` squircle coordinates with `vector-effect="non-scaling-stroke"` and `#sketch-rough-edge` (`scale="1.8"`), so the rough hand-drawn double ink border sits flush on the squircle edge without getting clipped.
+   - Adjusted banner, close button, and body padding inside the squircle curves for both desktop and mobile (`<= 576px`).
+3. **Changelog & Session Archive**:
+   - Updated [doc/history.md](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/doc/history.md) and synced [doc/prompts/17. Ecosystem Tree Hover & Initiative Cards/](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/doc/prompts/17.%20Ecosystem%20Tree%20Hover%20%26%20Initiative%20Cards/).
+
+---
+
+### Session Summary & Suggested Commit Message
+
+**Session Summary (`doc/prompts/17. Ecosystem Tree Hover & Initiative Cards/`)**:
+- Fixed `#initiativeDetailModal` to use a true `1:1` `#squircle-clip` on `.initiative-modal-surface` with an unclipped, border-aligned `.initiative-modal-sketch-frame` using matching squircle coordinates and `#sketch-rough-edge` displacement.
+- Replaced the infinite-scroll initiatives grid with full-width radial floating clusters centered on 1st-layer ecosystem nodes and surrounded by 2nd-layer child nodes with dimmed SVG paths, slow staggered floating animation, compact vertical gaps, variable single-button placements, iconless bottom-aligned titles, and random dimmed solid fills for imageless buttons.
+- Converted the Current Ecosystem Structure tree's 2nd-layer branches to a hover/focus-triggered side-by-side floating panel, removed the light theme, and replaced `#themeToggle` with `.nav-github-link` pointing to `https://github.com/oU1TS`.
+- Updated `doc/history.md` (`# 16.12.26`) and archived the session in `doc/prompts/17. Ecosystem Tree Hover & Initiative Cards/`.
+
+**Suggested Git Commit Message**:
+```text
+ui: align rough hand-drawn sketch frame to true 1:1 squircle initiative modal
+
+- Wrap modal content in .initiative-modal-surface with #squircle-clip and 1:1 dimensions
+- Place .initiative-modal-sketch-frame outside .initiative-modal-surface using matching viewBox="0 0 100 100" squircle coordinates and vector-effect="non-scaling-stroke"
+- Tune #sketch-rough-edge displacement and inner squircle padding for desktop and mobile
+- Update doc/history.md (# 16.12.26) and archive session in doc/prompts/17. Ecosystem Tree Hover & Initiative Cards/
+```
+
+## Turn 11
+
+### 👤 User
+
+<USER_REQUEST>
+make the border class="initiative-modal-sketch-frame" bigger, since the related platform links are not showing inside the border
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-12-16T23:06:43+06:00.
+
+The user's current state is as follows:
+Other open documents:
+- d:\GitHub\[oU1TS]\ou1ts.github.io\index.css (LANGUAGE_UNSPECIFIED)
+- d:\GitHub\[oU1TS]\ou1ts.github.io\index.html (LANGUAGE_UNSPECIFIED)
+- d:\GitHub\[oU1TS]\ou1ts.github.io\index.js (LANGUAGE_UNSPECIFIED)
+</ADDITIONAL_METADATA>
+
+### 🧠 AI Thinking
+
+<details>
+<summary>Click to expand internal reasoning</summary>
+
+Layout constraint of the fixed squircle dimensions (`500px × 500px`) causes the related platform elements to overflow vertically. Banner height, typography spacing, and action buttons consume available vertical space, pushing content beyond the visible bounds near the bottom curve. Adding scroll containment or reducing internal padding should resolve the clipping issue.
+
+Increasing sizing limits via viewport-relative bounds (`min(92vw, 88vh, 620px)`) preserves the 1:1 squircle aspect ratio without clipping on smaller displays. Recalculating the internal layout heights by shrinking the banner, tightening content gaps, and adjusting padding confirms all elements, including platform pills, fit within bounds across standard desktop and mobile resolutions.
+
+
+
+</details>
+
+### 🤖 Assistant Response
+
+Enlarged the squircle modal and `.initiative-modal-sketch-frame` in [index.css](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.css#L3744-L4080) so the Related Platforms links fit cleanly inside the border:
+
+- **Larger `1:1` Squircle Modal**: Increased `.initiative-modal-dialog` to `width: min(92vw, 88vh, 620px); height: min(92vw, 88vh, 620px);` on desktop (and `min(94vw, 88vh, 430px)` on `<= 576px`), keeping `1:1` squircle proportions across all viewports.
+- **Balanced Inner Spacing**: Reduced `.initiative-modal-banner` height to `142px` (`112px` on mobile) and tightened `.initiative-modal-body` gap (`8px` desktop / `6px` mobile) with `58px` bottom padding (`48px` mobile) so the Related Platforms pills sit comfortably inside the squircle sketch border.
+- **Changelog & Session Archive**: Updated [doc/history.md](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/doc/history.md) and synced [doc/prompts/17. Ecosystem Tree Hover & Initiative Cards/](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/doc/prompts/17.%20Ecosystem%20Tree%20Hover%20%26%20Initiative%20Cards/).
+
+---
+
+### Session Summary & Suggested Commit Message
+
+**Session Summary (`doc/prompts/17. Ecosystem Tree Hover & Initiative Cards/`)**:
+- Enlarged `.initiative-modal-dialog` (`620px` desktop / `430px` mobile) and compacted its banner and body spacing so all Related Platforms pills fit inside the rough hand-drawn squircle border.
+- Styled `#initiativeDetailModal` as a `1:1` `#squircle-clip` surface with an unclipped, border-aligned `.initiative-modal-sketch-frame` and asymmetric hand-drawn controls.
+- Replaced the infinite-scroll initiatives grid with full-width radial floating clusters centered on 1st-layer ecosystem nodes and surrounded by 2nd-layer child nodes with dimmed SVG paths, slow staggered floating animation, compact vertical gaps, variable single-button placements, iconless bottom-aligned titles, and random dimmed solid fills for imageless buttons.
+- Converted the Current Ecosystem Structure tree's 2nd-layer branches to a hover/focus-triggered side-by-side floating panel, removed the light theme, and replaced `#themeToggle` with `.nav-github-link` pointing to `https://github.com/oU1TS`.
+- Updated `doc/history.md` (`# 16.12.26`) and archived the session in `doc/prompts/17. Ecosystem Tree Hover & Initiative Cards/`.
+
+**Suggested Git Commit Message**:
+```text
+ui: enlarge squircle initiative modal so related platform links fit inside border
+
+- Increase .initiative-modal-dialog to min(92vw, 88vh, 620px) on desktop and min(94vw, 88vh, 430px) on mobile
+- Compact .initiative-modal-banner height and .initiative-modal-body spacing so all platform pills sit inside the squircle sketch border
+- Update doc/history.md (# 16.12.26) and archive session in doc/prompts/17. Ecosystem Tree Hover & Initiative Cards/
+```
+
+## Turn 12
+
+### 👤 User
+
+<USER_REQUEST>
+now move the contents of the modal a bit downward since the top part is being partially clipped. refer to the attached image
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-12-16T23:08:11+06:00.
+
+The user's current state is as follows:
+Other open documents:
+- d:\GitHub\[oU1TS]\ou1ts.github.io\index.css (LANGUAGE_UNSPECIFIED)
+- d:\GitHub\[oU1TS]\ou1ts.github.io\index.html (LANGUAGE_UNSPECIFIED)
+- d:\GitHub\[oU1TS]\ou1ts.github.io\index.js (LANGUAGE_UNSPECIFIED)
+
+The user has uploaded 1 image(s):
+- C:/Users/Saraf/.gemini/antigravity/brain/fba0973b-4943-4240-b184-0ce70cd107ee/.user_uploaded/media_1797440886282_8785c8fc.jpg
+You can embed this image in an artifact if you need the USER to review it.
+</ADDITIONAL_METADATA>
+
+### 🧠 AI Thinking
+
+<details>
+<summary>Click to expand internal reasoning</summary>
+
+Layout dimensions in the rendered capture confirm ample bottom spacing, while the banner content positioning requires adjustment to align correctly near the lower boundary of the header block.
+
+
+
+</details>
+
+### 🤖 Assistant Response
+
+Shifted the squircle modal contents downward and inward in [index.css](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.css#L3799-L4080) so the icon, category badge, title, and close button clear the top squircle curves:
+
+- **Desktop**: Increased `.initiative-modal-banner` height to `184px` (`padding: 64px 96px 14px;`), moved `.initiative-modal-close-btn` to `top: 76px; right: 94px;`, and set `.initiative-modal-body` to `padding: 14px 82px 64px;`.
+- **Mobile (`<= 576px`)**: Increased `.initiative-modal-banner` height to `144px` (`padding: 50px 68px 12px;`), moved `.initiative-modal-close-btn` to `top: 56px; right: 68px;`, and set `.initiative-modal-body` to `padding: 10px 58px 50px;`.
+- **Changelog & Session Archive**: Updated [doc/history.md](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/doc/history.md) and synced [doc/prompts/17. Ecosystem Tree Hover & Initiative Cards/](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/doc/prompts/17.%20Ecosystem%20Tree%20Hover%20%26%20Initiative%20Cards/).
+
+---
+
+### Session Summary & Suggested Commit Message
+
+**Session Summary (`doc/prompts/17. Ecosystem Tree Hover & Initiative Cards/`)**:
+- Shifted the squircle initiative modal's banner, close button, and body downward and inward so top and side elements stay clear of the squircle curves while keeping all platform links visible inside the border.
+- Styled `#initiativeDetailModal` as a `620px` (desktop) / `430px` (mobile) `1:1` `#squircle-clip` surface with an unclipped, border-aligned `.initiative-modal-sketch-frame` and asymmetric hand-drawn controls.
+- Replaced the infinite-scroll initiatives grid with full-width radial floating clusters centered on 1st-layer ecosystem nodes and surrounded by 2nd-layer child nodes with dimmed SVG paths, slow staggered floating animation, compact vertical gaps, variable single-button placements, iconless bottom-aligned titles, and random dimmed solid fills for imageless buttons.
+- Converted the Current Ecosystem Structure tree's 2nd-layer branches to a hover/focus-triggered side-by-side floating panel, removed the light theme, and replaced `#themeToggle` with `.nav-github-link` pointing to `https://github.com/oU1TS`.
+- Updated `doc/history.md` (`# 16.12.26`) and archived the session in `doc/prompts/17. Ecosystem Tree Hover & Initiative Cards/`.
+
+**Suggested Git Commit Message**:
+```text
+ui: shift squircle modal contents downward to prevent top-edge clipping
+
+- Increase .initiative-modal-banner height (184px desktop / 144px mobile) and horizontal/top padding
+- Move .initiative-modal-close-btn and .initiative-modal-body inward away from top squircle curves
+- Update doc/history.md (# 16.12.26) and archive session in doc/prompts/17. Ecosystem Tree Hover & Initiative Cards/
+```
+
+## Turn 13
+
+### 👤 User
+
+<USER_REQUEST>
+bring the class="initiative-modal-close-btn" above all since it is being clipped by the border
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-12-16T23:12:06+06:00.
+
+The user's current state is as follows:
+Other open documents:
+- d:\GitHub\[oU1TS]\events\temp\TPCarticle.md (LANGUAGE_UNSPECIFIED)
+</ADDITIONAL_METADATA>
+
+### 🧠 AI Thinking
+
+<details>
+<summary>Click to expand internal reasoning</summary>
+
+Clipping artifact stems from the close button residing inside the clipped surface container rather than the parent dialog wrapper. Relocating the button to the outer container should prevent the squircle clipping mask from cutting off the element.
+
+
+
+</details>
+
 ### 🤖 Assistant Response (Pre-Commit)
 
 > Note: This pre-commit section will be replaced verbatim from `transcript_full.jsonl` on the next sync.
 
-Updated [`index.css`](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.css) and [`index.js`](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.js) to tighten vertical spacing and give standalone 1st-layer buttons varied placements:
+Moved `#closeInitiativeModalBtn` (`.initiative-modal-close-btn`) above the clipped modal surface and sketch border:
 
-1. **Reduced Vertical Gaps ([`index.css`](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.css#L724-L732), [`index.css`](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.css#L1230-L1242))**:
-   - Reduced `.projects-clusters-grid` vertical gap from `44px` to `14px` on desktop (`gap: 14px 48px; padding: 20px 8px 10px;`) and from `28px` to `12px` on mobile (`gap: 12px 24px; padding: 16px 0 8px;`).
-2. **Variable Placements for Single 1st-Layer Buttons ([`index.js`](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.js#L512-L536), [`index.css`](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.css#L761-L768))**:
-   - Added `singleOffsets` in `renderProjectsGrid()` to assign distinct `--single-ox` / `--single-oy` offsets to each `.project-cluster.is-single` button (scaled by `0.55` on mobile) so standalone nodes sit organically rather than in identical grid positions.
-3. **Changelog & Session Archive**:
-   - Updated [`doc/history.md`](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/doc/history.md) and synced [`doc/prompts/17. Ecosystem Tree Hover & Initiative Cards/`](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/doc/prompts/17.%20Ecosystem%20Tree%20Hover%20%26%20Initiative%20Cards/).
+- **Unclipped Layering ([`index.html`](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.html#L727-L735), [`index.css`](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.css#L3829-L3848))**: Moved `<button class="initiative-modal-close-btn">` out of `.initiative-modal-surface` directly into `.initiative-modal-dialog` with `z-index: 10`, so it sits above both `#squircle-clip` and `.initiative-modal-sketch-frame` (`z-index: 6`) without ever being clipped.
+- **Changelog & Session Archive**: Updated [`doc/history.md`](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/doc/history.md) and synced [`doc/prompts/17. Ecosystem Tree Hover & Initiative Cards/`](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/doc/prompts/17.%20Ecosystem%20Tree%20Hover%20%26%20Initiative%20Cards/).
