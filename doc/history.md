@@ -1,6 +1,28 @@
 <!-- Frontmatter Tags: #changelog #history #ou1ts #login #database -->
 
 
+# 16.12.26
+
+### **Clustered Floating Initiative Buttons (Infinite Scroll Removal)**
+- **Removed Infinite Scroller ([`index.html`](index.html#L122-L126), [`index.css`](index.css#L717-L840), [`index.js`](index.js))**:
+  - Removed `#prevArrow`, `#nextArrow`, `.projects-scroll-wrapper`, `.projects-grid-container`, `initInfiniteScroller()`, 3x grid item cloning, and blank cell padding.
+- **Clustered Radial Floating Grid ([`index.js`](index.js#L414-L577), [`index.css`](index.css#L717-L950), [`index.css`](index.css#L1215-L1275))**:
+  - Added shared `fetchEcosystemData()` so `renderProjectsGrid()` and `initEcosystemTree()` reuse a single `json/ecosystem.json` fetch.
+  - Removed the `max-width: 1000px` constraint on `#projects` (`max-width: none`) and expanded `.projects-section-container` on desktop (`width: 100%; max-width: 1920px;`), rendering each 1st-layer node from `json/ecosystem.json` as a `.project-cluster` inside `.projects-clusters-grid` with tighter vertical spacing (`gap: 14px 48px` on desktop, `12px 24px` on mobile) and variable offsets (`--single-ox`, `--single-oy` via `singleOffsets`) for standalone 1st-layer buttons so they do not look duplicated.
+  - Added a slow, staggered `clusterFloat` animation (`--float-duration` / `--float-delay`) on `.project-cluster` (pausing on hover and respecting `prefers-reduced-motion`).
+  - Assigned random dimmed solid colors (`clusterSolidColors` via `--squircle-solid-bg` and `.has-solid-bg::before`) to floating buttons that have no background image.
+  - Placed 1st-layer nodes at the cluster center (`.project-cell.is-center`) and radially positioned their 2nd-layer child nodes (`.project-cell.is-child`) around the center, connected via dimmed SVG dashed paths (`.cluster-paths` / `.cluster-path-line`) that subtly brighten on cluster hover.
+  - Extended `#projectsGrid` click delegation in `initInitiativeDetailModal()` with `clusterNodeRegistry` so every floating button (both `primaryProjects` and JSON-only ecosystem nodes) opens `#initiativeDetailModal`.
+
+### **Ecosystem Tree Hover Expansion & Iconless Initiative Grid Cards**
+- **Hover-Expanded Side-by-Side Floating 2nd Layer in Ecosystem Tree ([`index.css`](index.css#L1014-L1150))**:
+  - Positioned `.ecosystem-tree > li.has-children > ul` as an absolute side-by-side floating panel (`left: calc(100% + 10px)` on desktop, `top: calc(100% + 4px)` overlay on mobile `<= 680px`) with `opacity: 0; visibility: hidden; pointer-events: none;` by default, so 1st-layer nodes stay in fixed vertical positions and never shift when switching between nodes.
+  - Added an invisible hover bridge (`::before`) across the gap and expanded each 2nd-layer panel smoothly on `:hover` or `:focus-within` of its parent 1st-layer `li.has-children` (including `body.light-mode` surface styling).
+- **Iconless, Bottom-Aligned Initiative Grid Cells ([`index.js`](index.js#L446-L462), [`index.css`](index.css#L856-L925), [`index.css`](index.css#L1164-L1173))**:
+  - Removed `.cell-icon` markup from `renderProjectsGrid()` in [`index.js`](index.js) and removed the unused `.project-squircle-link .cell-icon` rules from [`index.css`](index.css) so only the dimmed background image (`--squircle-bg`) and title appear inside each squircle card.
+  - Updated `.project-squircle-link` to `justify-content: flex-end` with adjusted bottom padding (`14px 16px 18px` on desktop, `10px 12px 13px` on mobile) to keep `.cell-title` cleanly bottom-aligned inside the squircle clip-path.
+
+
 # 12.12.26
 
 ### **Fix Profile Page Reload & Data Loss on Tab Switch**

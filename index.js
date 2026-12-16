@@ -411,60 +411,183 @@ function createFloatingElements() {
     }
 }
 
-// Render dynamic project cells in a 4-row grid copy setup
-function renderProjectsGrid() {
+let ecosystemDataPromise = null;
+function fetchEcosystemData() {
+    if (!ecosystemDataPromise) {
+        ecosystemDataPromise = fetch('json/ecosystem.json')
+            .then(response => {
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                return response.json();
+            })
+            .catch(err => {
+                ecosystemDataPromise = null;
+                throw err;
+            });
+    }
+    return ecosystemDataPromise;
+}
+
+const clusterNodeRegistry = new Map();
+const clusterSolidColors = [
+    '#6366f1',
+    '#0ea5e9',
+    '#10b981',
+    '#f59e0b',
+    '#ec4899',
+    '#8b5cf6',
+    '#14b8a6',
+    '#f43f5e',
+    '#3b82f6',
+    '#84cc16'
+];
+
+function createClusterCell(node, { roleClass = 'is-center', xPct = 50, yPct = 50 } = {}) {
+    const matched = node.tag ? primaryProjects.find(p => p.tag === node.tag) : null;
+    const image = (matched && matched.image) || node.image || '';
+    const clusterId = `cluster-${clusterNodeRegistry.size}`;
+    clusterNodeRegistry.set(clusterId, node);
+
+    const cell = document.createElement('div');
+    cell.className = `project-cell ${roleClass}`;
+    cell.style.setProperty('--node-x', `${xPct.toFixed(2)}%`);
+    cell.style.setProperty('--node-y', `${yPct.toFixed(2)}%`);
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `project-squircle-link${image ? ' has-bg' : ' has-solid-bg'}`;
+    btn.dataset.clusterId = clusterId;
+    if (node.tag) btn.dataset.projectTag = node.tag;
+    btn.setAttribute('aria-label', `View details for ${node.name}`);
+    if (image) {
+        btn.style.setProperty('--squircle-bg', `url('${image}')`);
+    } else {
+        const randomColor = clusterSolidColors[Math.floor(Math.random() * clusterSolidColors.length)];
+        btn.style.setProperty('--squircle-solid-bg', randomColor);
+    }
+
+    const title = document.createElement('span');
+    title.className = 'cell-title';
+    title.textContent = node.name;
+    btn.appendChild(title);
+
+    cell.appendChild(btn);
+    return cell;
+}
+
+function getClusterChildPositions(count) {
+    if (count === 1) {
+        return [{ x: 80, y: 34 }];
+    }
+    if (count === 2) {
+        return [{ x: 20, y: 32 }, { x: 80, y: 68 }];
+    }
+    if (count === 3) {
+        const angles = [-90, 30, 150];
+        return angles.map(deg => {
+            const rad = (deg * Math.PI) / 180;
+            return { x: 50 + 36 * Math.cos(rad), y: 50 + 36 * Math.sin(rad) };
+        });
+    }
+    const step = 360 / count;
+    const startDeg = -135;
+    return Array.from({ length: count }, (_, idx) => {
+        const rad = ((startDeg + idx * step) * Math.PI) / 180;
+        return { x: 50 + 37 * Math.cos(rad), y: 50 + 37 * Math.sin(rad) };
+    });
+}
+
+// Render clustered floating buttons grouped by 1st-layer center + 2nd-layer children
+async function renderProjectsGrid() {
     const grid = document.getElementById('projectsGrid');
     if (!grid) return;
 
-    // 1. Prepare projects list with blank padding
-    let items = [...primaryProjects];
-    const minCells = 16; // 4x4 desktop grid view requirement
+    try {
+        const data = await fetchEcosystemData();
+        const nodes = Array.isArray(data.children) ? data.children : [];
 
-    // Pad to multiple of 4 (for 4 rows)
-    while (items.length % 4 !== 0) {
-        items.push({ isBlank: true });
+        clusterNodeRegistry.clear();
+        grid.innerHTML = '';
+        const fragment = document.createDocumentFragment();
+
+        const singleOffsets = [
+            { x: -14, y: -18 },
+            { x: 16, y: 14 },
+            { x: -10, y: 18 },
+            { x: 14, y: -16 },
+            { x: -18, y: 4 },
+            { x: 12, y: 20 },
+            { x: 4, y: -20 },
+            { x: -12, y: -8 }
+        ];
+        let singleIdx = 0;
+
+        nodes.forEach((node, clusterIdx) => {
+            const children = Array.isArray(node.children) ? node.children : [];
+            const cluster = document.createElement('div');
+            const floatDuration = (7.2 + (clusterIdx % 5) * 0.85).toFixed(2);
+            const floatDelay = (-((clusterIdx * 1.35) % 6)).toFixed(2);
+            cluster.style.setProperty('--float-duration', `${floatDuration}s`);
+            cluster.style.setProperty('--float-delay', `${floatDelay}s`);
+
+            if (children.length === 0) {
+                const offset = singleOffsets[singleIdx % singleOffsets.length];
+                singleIdx += 1;
+                cluster.className = 'project-cluster is-single';
+                cluster.style.setProperty('--single-ox', `${offset.x}px`);
+                cluster.style.setProperty('--single-oy', `${offset.y}px`);
+                cluster.appendChild(createClusterCell(node, { roleClass: 'is-center' }));
+            } else {
+                cluster.className = 'project-cluster has-children';
+                if (children.length === 1) {
+                    cluster.style.setProperty('--cluster-w', '250px');
+                    cluster.style.setProperty('--cluster-h', '210px');
+                    cluster.style.setProperty('--cluster-w-sm', '210px');
+                    cluster.style.setProperty('--cluster-h-sm', '176px');
+                } else if (children.length === 2) {
+                    cluster.style.setProperty('--cluster-w', '320px');
+                    cluster.style.setProperty('--cluster-h', '230px');
+                    cluster.style.setProperty('--cluster-w-sm', '260px');
+                    cluster.style.setProperty('--cluster-h-sm', '192px');
+                }
+
+                const positions = getClusterChildPositions(children.length);
+                const svgNS = 'http://www.w3.org/2000/svg';
+                const svg = document.createElementNS(svgNS, 'svg');
+                svg.setAttribute('class', 'cluster-paths');
+                svg.setAttribute('viewBox', '0 0 100 100');
+                svg.setAttribute('preserveAspectRatio', 'none');
+                svg.setAttribute('aria-hidden', 'true');
+
+                positions.forEach(pos => {
+                    const line = document.createElementNS(svgNS, 'line');
+                    line.setAttribute('class', 'cluster-path-line');
+                    line.setAttribute('x1', '50');
+                    line.setAttribute('y1', '50');
+                    line.setAttribute('x2', pos.x.toFixed(2));
+                    line.setAttribute('y2', pos.y.toFixed(2));
+                    svg.appendChild(line);
+                });
+
+                cluster.appendChild(svg);
+                cluster.appendChild(createClusterCell(node, { roleClass: 'is-center', xPct: 50, yPct: 50 }));
+
+                children.forEach((child, idx) => {
+                    const pos = positions[idx];
+                    cluster.appendChild(createClusterCell(child, {
+                        roleClass: 'is-child',
+                        xPct: pos.x,
+                        yPct: pos.y
+                    }));
+                });
+            }
+
+            fragment.appendChild(cluster);
+        });
+
+        grid.appendChild(fragment);
+    } catch (err) {
+        console.error('Failed to render initiative clusters:', err);
     }
-
-    // Pad to ensure it covers at least the minimum cells
-    while (items.length < minCells) {
-        items.push({ isBlank: true });
-        items.push({ isBlank: true });
-        items.push({ isBlank: true });
-        items.push({ isBlank: true });
-    }
-
-    // 2. Clone the column set twice for infinite scrolling: [Copy 1][Copy 2][Copy 3]
-    const tripleItems = [...items, ...items, ...items];
-
-    // 3. Render HTML in a single DocumentFragment batch
-    grid.innerHTML = '';
-    const fragment = document.createDocumentFragment();
-    tripleItems.forEach(item => {
-        const cell = document.createElement('div');
-        cell.className = 'project-cell';
-
-        if (item.isBlank) {
-            cell.innerHTML = `
-                <div class="project-squircle-link blank">
-                    <span class="cell-icon"></span>
-                    <span class="cell-title"></span>
-                </div>
-            `;
-        } else {
-            const bgAttr = item.image
-                ? ` style="--squircle-bg: url('${item.image}')"`
-                : '';
-            const bgClass = item.image ? ' has-bg' : '';
-            cell.innerHTML = `
-                <button type="button" class="project-squircle-link${bgClass}" data-project-tag="${item.tag}" aria-label="View details for ${item.name}"${bgAttr}>
-                    <span class="cell-icon"><i class="${item.icon}"></i></span>
-                    <span class="cell-title">${item.name}</span>
-                </button>
-            `;
-        }
-        fragment.appendChild(cell);
-    });
-    grid.appendChild(fragment);
 }
 
 let projectsGridInitialized = false;
@@ -472,7 +595,6 @@ function ensureProjectsInitialized() {
     if (projectsGridInitialized) return;
     projectsGridInitialized = true;
     renderProjectsGrid();
-    initInfiniteScroller();
     initEcosystemTree();
 }
 
@@ -541,11 +663,7 @@ async function initEcosystemTree() {
     ecosystemTreeLoaded = true;
 
     try {
-        const response = await fetch('json/ecosystem.json');
-        if (!response.ok) {
-            throw new Error(`HTTP ${response.status}`);
-        }
-        const data = await response.json();
+        const data = await fetchEcosystemData();
 
         ecosystemNodeRegistry.clear();
         rootContainer.innerHTML = '';
@@ -732,9 +850,25 @@ function initInitiativeDetailModal() {
 
     if (grid) {
         grid.addEventListener('click', (e) => {
-            const btn = e.target.closest('button.project-squircle-link[data-project-tag]');
+            const btn = e.target.closest('button.project-squircle-link');
             if (!btn) return;
-            openInitiativeModal(btn.getAttribute('data-project-tag'));
+            const tag = btn.getAttribute('data-project-tag');
+            const matched = tag ? primaryProjects.find(p => p.tag === tag) : null;
+            if (matched) {
+                openInitiativeModal(matched.tag);
+                return;
+            }
+            const node = clusterNodeRegistry.get(btn.dataset.clusterId);
+            if (!node) return;
+            openInitiativeModal({
+                name: node.name,
+                icon: node.icon || 'fa-solid fa-diagram-project',
+                category: node.category || 'Ecosystem Node',
+                motto: node.motto || '',
+                description: node.description || 'Part of the oU1TS student-led open-source ecosystem.',
+                url: node.url || '#',
+                platforms: node.platforms || {}
+            });
         });
     }
 
@@ -746,115 +880,6 @@ function initInitiativeDetailModal() {
             closeInitiativeModal();
         }
     });
-}
-
-// Infinite Scroller Functionality with Inertial Momentum (Glide Animation)
-function initInfiniteScroller() {
-    const grid = document.getElementById('projectsGrid');
-    if (!grid) return;
-
-    let isDown = false;
-    let startX;
-    let scrollLeft;
-
-    // Inertia variables
-    let velocity = 0;
-    let lastX = 0;
-    let lastTime = 0;
-    let animationFrameId = null;
-    const friction = 0.95; // Glide decay factor
-
-    function startInertia() {
-        if (Math.abs(velocity) < 0.1) {
-            cancelAnimationFrame(animationFrameId);
-            return;
-        }
-        grid.scrollLeft -= velocity;
-        velocity *= friction;
-        animationFrameId = requestAnimationFrame(startInertia);
-    }
-
-    // Scroll seamless jump logic
-    grid.addEventListener('scroll', () => {
-        const copyWidth = grid.scrollWidth / 3;
-        const currentScroll = grid.scrollLeft;
-
-        // Reset scroll position seamlessly if it crosses copy boundaries
-        if (currentScroll <= 0.2 * copyWidth) {
-            grid.scrollLeft += copyWidth;
-        } else if (currentScroll >= 1.8 * copyWidth) {
-            grid.scrollLeft -= copyWidth;
-        }
-    });
-
-    // Mouse drag-to-scroll mechanics
-    grid.addEventListener('mousedown', (e) => {
-        if (e.target.closest('a, button.project-squircle-link')) return;
-        isDown = true;
-        grid.classList.add('active-drag');
-        startX = e.pageX - grid.offsetLeft;
-        scrollLeft = grid.scrollLeft;
-
-        // Stop any active glide animation immediately on press
-        cancelAnimationFrame(animationFrameId);
-        velocity = 0;
-        lastX = e.pageX;
-        lastTime = Date.now();
-    });
-
-    grid.addEventListener('mouseleave', () => {
-        if (isDown) {
-            isDown = false;
-            grid.classList.remove('active-drag');
-            animationFrameId = requestAnimationFrame(startInertia);
-        }
-    });
-
-    grid.addEventListener('mouseup', () => {
-        if (isDown) {
-            isDown = false;
-            grid.classList.remove('active-drag');
-            animationFrameId = requestAnimationFrame(startInertia);
-        }
-    });
-
-    grid.addEventListener('mousemove', (e) => {
-        if (!isDown) return;
-        e.preventDefault();
-
-        const x = e.pageX - grid.offsetLeft;
-        const walk = (x - startX) * 1.5; // Drag sensitivity
-        grid.scrollLeft = scrollLeft - walk;
-
-        // Track displacement and time delta to compute drag velocity
-        const now = Date.now();
-        const dt = now - lastTime;
-        if (dt > 0) {
-            const dx = e.pageX - lastX;
-            velocity = dx * 0.8; // Momentum velocity scaling
-        }
-        lastX = e.pageX;
-        lastTime = now;
-    });
-
-    // Desktop Arrow Navigation Controls (with inertial glide momentum)
-    const prevBtn = document.getElementById('prevArrow');
-    const nextBtn = document.getElementById('nextArrow');
-    function triggerArrowInertia(direction) {
-        // direction: +1 = scroll left (prev), -1 = scroll right (next)
-        const impulse = 16;
-        const maxVelocity = 45;
-        cancelAnimationFrame(animationFrameId);
-        if (velocity !== 0 && Math.sign(velocity) !== direction) {
-            velocity = 0;
-        }
-        velocity = Math.max(-maxVelocity, Math.min(maxVelocity, velocity + direction * impulse));
-        animationFrameId = requestAnimationFrame(startInertia);
-    }
-    if (prevBtn && nextBtn) {
-        prevBtn.addEventListener('click', () => triggerArrowInertia(1));
-        nextBtn.addEventListener('click', () => triggerArrowInertia(-1));
-    }
 }
 
 // SPA Navigation (True Tabbed System)
@@ -916,16 +941,9 @@ function initNavigation() {
             }
         }
 
-        // Lazy-render and reset projects scroller left offset when shown
+        // Lazy-render clustered initiatives grid when shown
         if (targetId === '#projects') {
             ensureProjectsInitialized();
-            setTimeout(() => {
-                const grid = document.getElementById('projectsGrid');
-                if (grid) {
-                    const copyWidth = grid.scrollWidth / 3;
-                    grid.scrollLeft = copyWidth;
-                }
-            }, 60);
         }
 
         if (targetId === '#guides') {
