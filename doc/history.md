@@ -1,11 +1,19 @@
 <!-- Frontmatter Tags: #changelog #history #ou1ts #login #database -->
 
 
+# 17.12.26
+
+### **Delayed Home Hero CTA Entrance Animation**
+- **Staggered Entrance Timing ([`index.css`](index.css#L567-L572))**:
+  - Increased the `introFadeUp` animation delay on `.cta-wrapper` (`#browseFeatures` container in `#home .section-content`) from `1.8s` to `2.4s` so the "Browse oU1TS" button appears a bit later after `.github-link` finishes its entrance.
+
+
 # 16.12.26
 
 ### **Hand-Drawn Rough-Edged Squircle Initiative Details Modal**
 - **Squircle Clip & Aligned Sketchy SVG Frame ([`index.html`](index.html#L723-L826), [`index.css`](index.css#L3724-L4080))**:
-  - Wrapped modal banner and body inside `.initiative-modal-surface` clipped with `#squircle-clip` (`1:1` squircle proportions via `width: min(92vw, 88vh, 620px); height: min(92vw, 88vh, 620px);` on desktop, `min(94vw, 88vh, 430px)` on mobile) so the modal matches the squircle buttons and comfortably fits all platform links inside the border.
+  - Wrapped modal banner and body inside `.initiative-modal-surface` (`overflow-y: auto; overflow-x: hidden;`) clipped with `#squircle-clip` (`1:1` squircle proportions via `width: min(94vw, 92vh, 720px); height: min(94vw, 92vh, 720px);` on desktop, `min(96vw, 88vh, 480px)` on mobile) so the modal matches the squircle buttons and comfortably frames all content.
+  - Enlarged `.initiative-modal-banner` (`270px` desktop / `196px` mobile) with a lighter gradient overlay so more of the background image is visible, and set `padding-bottom: 50%` on `.initiative-modal-body` (with `surface.scrollTop = 0` on open in [`index.js`](index.js)) so scrolling down stops the bottom of the content at the vertical middle of the modal.
   - Placed `.initiative-modal-sketch-frame` (`viewBox="0 0 100 100"`) outside the clipped surface inside `.initiative-modal-dialog` using the exact squircle path coordinates (`M 15,15 Q 50,0 85,15 ...`) with `vector-effect="non-scaling-stroke"` and `#sketch-rough-edge` (`feTurbulence` + `feDisplacementMap`) so the double ink border aligns flush with the squircle edge without being clipped.
   - Moved `#closeInitiativeModalBtn` (`.initiative-modal-close-btn`) outside `.initiative-modal-surface` directly under `.initiative-modal-dialog` with `z-index: 10` so it renders above both the squircle clip and `.initiative-modal-sketch-frame` without being clipped.
   - Updated `.initiative-modal-icon`, `.initiative-modal-category`, `.initiative-website-btn`, and `.initiative-platform-pill` with casual hand-drawn asymmetric `border-radius` values, and shifted banner/body insets downward and inward (`height: 184px; padding: 64px 96px 14px;` banner, `padding: 14px 82px 64px;` body) so top and side elements stay clear of the squircle curves.

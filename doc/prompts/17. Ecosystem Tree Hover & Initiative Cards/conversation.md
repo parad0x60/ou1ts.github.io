@@ -923,11 +923,71 @@ Clipping artifact stems from the close button residing inside the clipped surfac
 
 </details>
 
+### 🤖 Assistant Response
+
+Moved `#closeInitiativeModalBtn` (`.initiative-modal-close-btn`) above the clipped modal surface and sketch border:
+
+- **Unclipped Layering ([index.html](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.html#L727-L735), [index.css](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.css#L3829-L3848))**: Moved `<button class="initiative-modal-close-btn">` out of `.initiative-modal-surface` directly into `.initiative-modal-dialog` with `z-index: 10`, so it renders above both `#squircle-clip` and `.initiative-modal-sketch-frame` (`z-index: 6`) without being clipped.
+- **Changelog & Session Archive**: Updated [doc/history.md](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/doc/history.md) and synced [doc/prompts/17. Ecosystem Tree Hover & Initiative Cards/](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/doc/prompts/17.%20Ecosystem%20Tree%20Hover%20%26%20Initiative%20Cards/).
+
+---
+
+### Session Summary & Suggested Commit Message
+
+**Session Summary (`doc/prompts/17. Ecosystem Tree Hover & Initiative Cards/`)**:
+- Moved `.initiative-modal-close-btn` outside `.initiative-modal-surface` directly into `.initiative-modal-dialog` (`z-index: 10`) so it sits above the squircle clip and sketch border without clipping.
+- Styled `#initiativeDetailModal` as a `620px` (desktop) / `430px` (mobile) `1:1` `#squircle-clip` surface with an unclipped, border-aligned `.initiative-modal-sketch-frame`, downward-shifted banner/body insets, and asymmetric hand-drawn controls.
+- Replaced the infinite-scroll initiatives grid with full-width radial floating clusters centered on 1st-layer ecosystem nodes and surrounded by 2nd-layer child nodes with dimmed SVG paths, slow staggered floating animation, compact vertical gaps, variable single-button placements, iconless bottom-aligned titles, and random dimmed solid fills for imageless buttons.
+- Converted the Current Ecosystem Structure tree's 2nd-layer branches to a hover/focus-triggered side-by-side floating panel, removed the light theme, and replaced `#themeToggle` with `.nav-github-link` pointing to `https://github.com/oU1TS`.
+- Updated `doc/history.md` (`# 16.12.26`) and archived the session in `doc/prompts/17. Ecosystem Tree Hover & Initiative Cards/`.
+
+**Suggested Git Commit Message**:
+```text
+ui: lift initiative modal close button above squircle clip and sketch border
+
+- Move #closeInitiativeModalBtn out of .initiative-modal-surface into .initiative-modal-dialog
+- Set z-index: 10 and position .initiative-modal-close-btn cleanly at the top-right shoulder
+- Update doc/history.md (# 16.12.26) and archive session in doc/prompts/17. Ecosystem Tree Hover & Initiative Cards/
+```
+
+## Turn 14
+
+### 👤 User
+
+<USER_REQUEST>
+make the border bigger and the contents moved more downward to make room for more of the background image to show. Allow vertical scroll down so the very bottom of the content stops at the middle of the modal.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-12-16T23:24:53+06:00.
+</ADDITIONAL_METADATA>
+
+### 🧠 AI Thinking
+
+<details>
+<summary>Click to expand internal reasoning</summary>
+
+Modal container sizing requires expanding dimensions and adjusting vertical spacing to expose more background imagery. Initial thought is to scale padding and margins uniformly, but constraints dictate specific positioning where content stops at the vertical midpoint while enabling scrollability. Modifying the dialog dimensions and top offset satisfies both layout requirements without breaking responsiveness.
+
+Scaling dimensions up to 720px provides a roomier layout, but keeping content positioned strictly at the modal midpoint requires deeper analysis of flex alignments. Expanding the banner height to 270px exposes more background imagery while pushing content downward, though the gradient overlay needs careful tuning to maintain readability against the brighter backdrop.
+
+Switching the scroll container from the internal body to the entire modal surface enables smooth scrolling of both the expanded banner and content together. Applying substantial bottom padding to the body forces the final content elements to rest precisely at the vertical midpoint when scrolled to the limit.
+
+
+
+</details>
+
 ### 🤖 Assistant Response (Pre-Commit)
 
 > Note: This pre-commit section will be replaced verbatim from `transcript_full.jsonl` on the next sync.
 
-Moved `#closeInitiativeModalBtn` (`.initiative-modal-close-btn`) above the clipped modal surface and sketch border:
+Enlarged the squircle modal, expanded the banner image area, and enabled vertical scrolling to the modal midpoint:
 
-- **Unclipped Layering ([`index.html`](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.html#L727-L735), [`index.css`](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.css#L3829-L3848))**: Moved `<button class="initiative-modal-close-btn">` out of `.initiative-modal-surface` directly into `.initiative-modal-dialog` with `z-index: 10`, so it sits above both `#squircle-clip` and `.initiative-modal-sketch-frame` (`z-index: 6`) without ever being clipped.
-- **Changelog & Session Archive**: Updated [`doc/history.md`](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/doc/history.md) and synced [`doc/prompts/17. Ecosystem Tree Hover & Initiative Cards/`](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/doc/prompts/17.%20Ecosystem%20Tree%20Hover%20%26%20Initiative%20Cards/).
+1. **Larger Squircle Border ([`index.css`](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.css#L3756-L3785))**:
+   - Increased `.initiative-modal-dialog` to `width: min(94vw, 92vh, 720px); height: min(94vw, 92vh, 720px);` on desktop (and `min(96vw, 88vh, 480px)` on `<= 576px`).
+2. **More Background Image & Lowered Content ([`index.css`](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.css#L3815-L3848))**:
+   - Increased `.initiative-modal-banner` height to `270px` on desktop (`196px` on mobile) and softened the top/middle gradient overlay (`0.06`–`0.22` before fading into `0.96` at the bottom) so much more of the background image shows above the content.
+3. **Scrollable Surface Stopping at Modal Midpoint ([`index.css`](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.css#L3770-L3790), [`index.css`](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.css#L3912-L3920), [`index.js`](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/index.js#L832-L837))**:
+   - Made `.initiative-modal-surface` vertically scrollable (`overflow-y: auto; overflow-x: hidden; scrollbar-width: none;`) while keeping `.initiative-modal-close-btn` pinned at the top-right.
+   - Set `padding-bottom: 50%` on `.initiative-modal-body` so scrolling all the way down stops the bottom of the content right at the vertical middle of the modal, and reset `surface.scrollTop = 0` in `openInitiativeModal()`.
+4. **Changelog & Session Archive**:
+   - Updated [`doc/history.md`](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/doc/history.md) and synced [`doc/prompts/17. Ecosystem Tree Hover & Initiative Cards/`](file:///d:/GitHub/[oU1TS]/ou1ts.github.io/doc/prompts/17.%20Ecosystem%20Tree%20Hover%20%26%20Initiative%20Cards/).

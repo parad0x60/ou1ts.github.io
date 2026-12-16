@@ -832,6 +832,8 @@ function openInitiativeModal(projectOrTag) {
     modal.style.display = 'flex';
     modal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('modal-open');
+    const surface = modal.querySelector('.initiative-modal-surface');
+    if (surface) surface.scrollTop = 0;
 }
 
 function closeInitiativeModal() {
