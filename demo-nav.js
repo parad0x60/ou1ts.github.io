@@ -1,18 +1,9 @@
 (() => {
-  // 1. Royal Violet Static Starfield + Glowing Planet Rim Video (desktop) / Polar Canvas Fallback
+  // 1. Static Starfield
   const starCanvas = document.createElement('canvas');
   starCanvas.className = 'sky-stars-canvas';
   starCanvas.setAttribute('aria-hidden', 'true');
   document.body.prepend(starCanvas);
-
-  const rimWrap = document.createElement('div');
-  rimWrap.className = 'rim-backdrop';
-  rimWrap.setAttribute('aria-hidden', 'true');
-  rimWrap.innerHTML = `
-    <canvas class="rim-fallback-canvas" width="1672" height="620"></canvas>
-    <video class="rim-video" muted loop playsinline preload="auto" aria-hidden="true"></video>
-  `;
-  document.body.prepend(rimWrap);
 
   function drawStaticStars() {
     const ctx = starCanvas.getContext('2d');
@@ -42,34 +33,7 @@
   drawStaticStars();
   window.addEventListener('resize', drawStaticStars);
 
-  const rimCanvas = rimWrap.querySelector('.rim-fallback-canvas');
-  const rimVideo = rimWrap.querySelector('.rim-video');
-  const ctxRim = rimCanvas.getContext('2d');
-  const w = rimCanvas.width;
-  const h = rimCanvas.height;
-  const cx = w * 0.5;
-  const cy = h * 2.35;
-  const radius = h * 2.15;
-  const grad = ctxRim.createRadialGradient(cx, cy, radius * 0.88, cx, cy, radius * 1.12);
-  grad.addColorStop(0.0, 'rgba(0, 0, 0, 0)');
-  grad.addColorStop(0.42, 'rgba(2, 132, 199, 0.25)');
-  grad.addColorStop(0.55, 'rgba(56, 189, 248, 0.85)');
-  grad.addColorStop(0.62, 'rgba(224, 242, 254, 0.92)');
-  grad.addColorStop(0.74, 'rgba(34, 211, 238, 0.28)');
-  grad.addColorStop(1.0, 'rgba(0, 0, 0, 0)');
-  ctxRim.fillStyle = grad;
-  ctxRim.fillRect(0, 0, w, h);
-
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const isDesktop = window.innerWidth >= 900 && window.innerWidth >= window.innerHeight;
-  if (!reduced && isDesktop) {
-    rimVideo.src = 'https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/e859f229-8ebd-43fb-a5a0-58006ba75327.mp4';
-    rimVideo.addEventListener('canplay', () => {
-      rimVideo.play().catch(() => {});
-      rimVideo.classList.add('ready');
-      rimCanvas.style.opacity = '0.22';
-    }, { once: true });
-  }
 
   // 2. DIU-Inspired Circular Emblem Preloader (Royal Violet Palette)
   const loader = document.createElement('div');
@@ -341,4 +305,80 @@
       targets.forEach(el => io.observe(el));
     }
   }
+
+  // 5. PWA Service Worker, Mobile App Bottom Tab Bar & Install Prompt
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+
+  const pageFile = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  const isHome = pageFile === '' || pageFile === 'index.html' || pageFile === 'demo.html';
+  const bottomNav = document.createElement('nav');
+  bottomNav.className = 'mobile-bottom-nav';
+  bottomNav.setAttribute('aria-label', 'Mobile App Navigation');
+  bottomNav.innerHTML = `
+    <a href="index.html" class="mobile-tab ${isHome ? 'active' : ''}">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Home</span>
+    </a>
+    <a href="portals.html" class="mobile-tab ${pageFile === 'portals.html' ? 'active' : ''}">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+      <span>Portals</span>
+    </a>
+    <a href="qbank.html" class="mobile-tab ${pageFile === 'qbank.html' ? 'active' : ''}">
+      <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>QBank</span>
+    </a>
+    <a href="clubs.html" class="mobile-tab ${pageFile === 'clubs.html' ? 'active' : ''}">
+      <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>Community</span>
+    </a>
+    <button type="button" class="mobile-tab" id="mobileBottomMoreBtn" aria-label="Open App Menu">
+      <svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <span>Menu</span>
+    </button>
+  `;
+  document.body.appendChild(bottomNav);
+
+  const bottomMoreBtn = document.getElementById('mobileBottomMoreBtn');
+  const mobileDrawer = document.getElementById('mobileDrawer');
+  if (bottomMoreBtn && mobileDrawer) {
+    bottomMoreBtn.addEventListener('click', () => {
+      mobileDrawer.classList.toggle('open');
+      bottomMoreBtn.classList.toggle('active', mobileDrawer.classList.contains('open'));
+    });
+  }
+
+  let deferredPrompt = null;
+  const installWrap = document.createElement('div');
+  installWrap.className = 'pwa-install-wrap';
+  installWrap.innerHTML = `
+    <span style="font-size: 12px; font-weight: 600; color: #e0f2fe;">Install oU1TS App</span>
+    <div style="display: flex; align-items: center; gap: 6px;">
+      <button type="button" id="pwaInstallBtn" class="pill-btn ice" style="padding: 5px 12px; font-size: 11.5px;">Install</button>
+      <button type="button" id="pwaDismissBtn" aria-label="Dismiss" style="background: transparent; border: none; color: var(--ink-soft); font-size: 14px; cursor: pointer; padding: 2px 4px;">✕</button>
+    </div>
+  `;
+  document.body.appendChild(installWrap);
+
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (sessionStorage.getItem('ou1ts_pwa_dismissed') !== '1') {
+      installWrap.classList.add('show');
+    }
+  });
+
+  document.getElementById('pwaInstallBtn').addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    installWrap.classList.remove('show');
+  });
+
+  document.getElementById('pwaDismissBtn').addEventListener('click', () => {
+    installWrap.classList.remove('show');
+    try { sessionStorage.setItem('ou1ts_pwa_dismissed', '1'); } catch {}
+  });
 })();
