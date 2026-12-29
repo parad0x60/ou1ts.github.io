@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course Mastery — oU1TS | UITS Student Ecosystem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="demo-shared.css?v=navy6" />
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="wrap nav-inner">
+      <a href="index.html" class="brand"><span class="brand-ribbon">oU1</span><span>oU1TS</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="portals.html">Portals</a>
+        <a href="qbank.html">Question Bank</a>
+        <a href="course-mastery.html" class="active">Course Mastery</a>
+        <a href="events.html">Events</a>
+        <a href="clubs.html">oU1TS Community</a>
+        <a href="achievements.html">Achievements</a>
+        <a href="careers.html">Careers</a>
+        <a href="others.html">Others</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="auth.html" class="pill-btn">Login</a>
+        <a href="auth.html#signup" class="pill-btn ice">Join oU1TS →</a>
+        <button class="mobile-btn" id="mobileBtn" type="button">☰</button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-drawer" id="mobileDrawer">
+    <a href="index.html">Home</a><a href="portals.html">Portals</a><a href="qbank.html">Question Bank</a><a href="course-mastery.html">Course Mastery</a><a href="events.html">Events</a><a href="clubs.html">oU1TS Community</a><a href="achievements.html">Achievements</a><a href="careers.html">Careers</a><a href="others.html">Others</a><a href="auth.html">Student Access</a>
+  </nav>
+
+  <main class="wrap">
+    <section class="hero" style="padding-bottom: 28px;">
+      <h1 style="font-size: clamp(2rem, 4.2vw, 3.2rem);">UITS <span class="glow-word">COURSE MASTERY</span></h1>
+      <p class="hero-sub">Let's do what actually works. Ask seniors, reverse engineer the exams, focus on what matters. Start this semester with a blast.</p>
+      <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 8px;">
+        <a href="https://ou1ts.github.io/course/" target="_blank" rel="noopener noreferrer" class="pill-btn ice">Open Course Mastery Portal →</a>
+      </div>
+    </section>
+
+    <footer><span>© 2026 oU1TS</span><span><a href="index.html" style="color: var(--ink-soft); text-decoration: none;">← Back to Home</a></span></footer>
+  </main>
+
+  <script>
+    document.getElementById('schedImg').src = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#12131c"/><stop offset="100%" stop-color="#1e293b"/></linearGradient></defs>
+        <rect width="400" height="250" fill="url(#g)"/>
+        <rect x="120" y="55" width="160" height="140" rx="14" fill="none" stroke="#ff9a3c" stroke-width="4"/>
+        <line x1="120" y1="95" x2="280" y2="95" stroke="#ff9a3c" stroke-width="3"/>
+        <circle cx="160" cy="130" r="8" fill="#ffeed8"/><circle cx="200" cy="130" r="8" fill="#2dd4bf"/><circle cx="240" cy="130" r="8" fill="#ff9a3c"/>
+        <rect x="150" y="158" width="100" height="10" rx="5" fill="rgba(255,255,255,0.25)"/>
+      </svg>`
+    );
+    window.addEventListener('scroll', () => document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20), { passive: true });
+    document.getElementById('mobileBtn').addEventListener('click', () => document.getElementById('mobileDrawer').classList.toggle('open'));
+  </script>
+  <script src="demo-nav.js?v=navy6"></script>
+</body>
+</html>

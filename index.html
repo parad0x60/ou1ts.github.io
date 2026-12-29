@@ -1,826 +1,90 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <script>
-        (function () {
-            const host = window.location.hostname;
-            if (host === 'ou1ts.netlify.app') {
-                let path = window.location.pathname;
-                if (!path.endsWith('.html') && !path.endsWith('/')) {
-                    path += '.html';
-                }
-                window.location.replace('https://ou1ts.github.io' + path + window.location.search + window.location.hash);
-            }
-        })();
-    </script>
-    <meta name="google-site-verification" content="q1pmukyBrBDpevH89mysnFG4EHz7bUGC1RVO7T5KeNk" />
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="referrer" content="strict-origin-when-cross-origin">
-    <title>oU1TS - Unified Academic Ecosystem</title>
-    <link rel="icon" type="image/svg+xml"
-        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='25' fill='%236366f1'/><text x='50%' y='55%' dominant-baseline='central' text-anchor='middle' fill='white' font-size='38' font-family='sans-serif' font-weight='900'>oU</text></svg>">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="index.css">
+  <script>
+    (function () {
+      const host = window.location.hostname;
+      if (host === 'ou1ts.netlify.app') {
+        let path = window.location.pathname;
+        if (!path.endsWith('.html') && !path.endsWith('/')) {
+          path += '.html';
+        }
+        window.location.replace('https://ou1ts.github.io' + path + window.location.search + window.location.hash);
+      }
+    })();
+  </script>
+  <meta name="google-site-verification" content="q1pmukyBrBDpevH89mysnFG4EHz7bUGC1RVO7T5KeNk" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>oU1TS - Unified Academic Ecosystem</title>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='25' fill='%2338bdf8'/><text x='50%' y='55%' dominant-baseline='central' text-anchor='middle' fill='%23071329' font-size='38' font-family='sans-serif' font-weight='900'>oU</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="demo-shared.css?v=navy6" />
 </head>
-
 <body>
-    <div class="stars"></div>
-    <div class="floating-elements"></div>
 
-    <!-- Sticky Navigation Bar -->
-    <nav class="nav-bar">
-        <div class="nav-container">
-            <a href="#home" class="nav-logo">oU1TS</a>
-
-            <!-- Desktop navigation links -->
-            <div class="nav-links">
-                <a href="#home" class="nav-link active">Home</a>
-                <a href="#projects" class="nav-link">Projects</a>
-                <a href="#guides" class="nav-link">Guides</a>
-                <!-- <a href="#repos" class="nav-link">Unified Repo</a> -->
-                <a href="#about" class="nav-link">About</a>
-                <a href="#auth" class="nav-link" id="navAuthLink"><i class="fa-solid fa-user-lock"
-                        style="margin-right: 6px; font-size: 0.9em;"></i>Login</a>
-            </div>
-
-            <div class="nav-actions">
-                <a href="https://github.com/oU1TS" target="_blank" rel="noopener noreferrer" class="nav-github-link"
-                    aria-label="oU1TS GitHub Organization" title="oU1TS on GitHub">
-                    <i class="fa-brands fa-github" style="font-size: 1.25rem;" aria-hidden="true"></i>
-                </a>
-
-                <!-- Hamburger button for mobile displays -->
-                <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                </button>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Sidebar mobile menu -->
-    <div class="sidebar-overlay" id="sidebarOverlay"></div>
-    <div class="sidebar-menu" id="sidebarMenu">
-        <div class="sidebar-header">
-            <a href="#home" class="sidebar-logo-link">oU1TS</a>
-            <button class="close-btn" id="closeBtn" aria-label="Close menu">&times;</button>
-        </div>
-        <div class="sidebar-links">
-            <a href="#home" class="sidebar-link active">Home</a>
-            <a href="#projects" class="sidebar-link">Projects</a>
-            <a href="#guides" class="sidebar-link">Guides</a>
-            <!-- <a href="#repos" class="sidebar-link">Unified Repo</a> -->
-            <a href="#about" class="sidebar-link">About</a>
-        </div>
-        <hr class="sidebar-divider">
-        <div class="sidebar-join">
-            <a href="#auth" class="sidebar-join-btn cta-btn" id="sidebarJoinBtn">
-                <i class="fa-solid fa-handshake" style="margin-right: 8px;"></i>Join oU1TS
-            </a>
-        </div>
+  <header class="navbar" id="navbar">
+    <div class="wrap nav-inner">
+      <a href="index.html" class="brand"><span class="brand-ribbon">oU1</span><span>oU1TS</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html" class="active">Home</a>
+        <a href="portals.html">Portals</a>
+        <a href="qbank.html">Question Bank</a>
+        <a href="course-mastery.html">Course Mastery</a>
+        <a href="events.html">Events</a>
+        <a href="clubs.html">oU1TS Community</a>
+        <a href="achievements.html">Achievements</a>
+        <a href="careers.html">Careers</a>
+        <a href="others.html">Others</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="auth.html" class="pill-btn">Login</a>
+        <a href="auth.html#signup" class="pill-btn ice">Join oU1TS →</a>
+        <button class="mobile-btn" id="mobileBtn" type="button">☰</button>
+      </div>
     </div>
+  </header>
 
+  <nav class="mobile-drawer" id="mobileDrawer">
+    <a href="index.html">Home</a><a href="portals.html">Portals</a><a href="qbank.html">Question Bank</a><a href="course-mastery.html">Course Mastery</a><a href="events.html">Events</a><a href="clubs.html">oU1TS Community</a><a href="achievements.html">Achievements</a><a href="careers.html">Careers</a><a href="others.html">Others</a><a href="auth.html">Student Access</a>
+  </nav>
 
-    <!-- 1. Home Section (starts active) -->
-    <section id="home" class="spa-section active">
-        <div class="container section-content">
-            <header class="header">
-                <h1 class="logo">oU1TS</h1>
-                <p class="tagline">Unified Academic Ecosystem</p>
-                <a href="https://github.com/oU1TS" class="github-link" target="_blank" rel="noopener noreferrer">
-                    <i class="fa-brands fa-github" style="font-size: 1.2rem; margin-right: 4px;"></i>
-                    View on GitHub
-                </a>
-            </header>
+  <main class="wrap" style="flex: 1; display: flex; flex-direction: column; justify-content: center;">
+    <section class="hero" style="padding: 84px 0 64px;">
+      <h1>
+        UNLOCK <span class="serif-italic">your</span> <span style="text-transform: none;">oU1TS</span><br />
+        <span class="glow-word">STUDENT ECOSYSTEM</span>
+      </h1>
+      <p class="hero-sub">
+        One central student-built hub for UITS—bringing together question banks, study archives, engineering guilds, and campus utilities on dedicated pages.
+      </p>
+      <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 44px;">
+        <a href="clubs.html" class="pill-btn ice">Explore oU1TS Community →</a>
+        <a href="guides.html" class="pill-btn">Read Guides</a>
+        <a href="auth.html" class="pill-btn">Student Login</a>
+      </div>
 
-            <div class="cta-wrapper">
-                <a href="#projects" class="cta-btn" id="browseFeatures">Browse oU1TS</a>
-            </div>
-        </div>
-
-        <!-- ChatGPT Quote Section taking up exactly 100vh -->
-        <div class="quote-viewport-section">
-            <div class="quote-content">
-                <p class="quote-text">"Open source isn't just code—it's proof of your potential."</p>
-                <p class="quote-author">- ChatGPT said that</p>
-            </div>
-        </div>
+      <div style="display: flex; justify-content: center; gap: 36px; flex-wrap: wrap; padding-top: 28px; border-top: 1px solid var(--border); max-width: 640px; margin: 0 auto;">
+        <div><strong style="font-size: 1.5rem; color: var(--cream); display: block;">23+</strong><span style="font-size: 12px; color: var(--ink-muted);">Student Initiatives</span></div>
+        <div><strong style="font-size: 1.5rem; color: var(--amber); display: block;">04</strong><span style="font-size: 12px; color: var(--ink-muted);">Core Wings</span></div>
+        <div><strong style="font-size: 1.5rem; color: var(--teal); display: block;">100%</strong><span style="font-size: 12px; color: var(--ink-muted);">Student-Led Open Source</span></div>
+      </div>
     </section>
 
-    <!-- 2. Primary Projects Section -->
-    <section id="projects" class="spa-section">
-        <div class="projects-header-container">
-            <h2 class="section-title">Initiatives</h2>
-            <p class="section-subtitle"><i>"Our Community, Our Ecosystem"</i></p>
-        </div>
+    <footer>
+      <span>© 2026 oU1TS</span>
+      <span><a href="portals.html" style="color: var(--ink-soft); text-decoration: none;">Open Portals Page →</a></span>
+    </footer>
+  </main>
 
-        <div class="projects-section-container">
-            <div class="projects-clusters-grid" id="projectsGrid">
-                <!-- Dynamically filled with clustered Squircle cards from json/ecosystem.json -->
-            </div>
-        </div>
-
-        <div class="ecosystem-structure-wrapper">
-            <div class="ecosystem-structure-header">
-                <h3 class="ecosystem-structure-title">
-                    <i class="fa-solid fa-sitemap"></i>
-                    <span>Current Ecosystem Structure</span>
-                </h3>
-                <p class="ecosystem-structure-definition">In a society, an ecosystem refers to an interdependent network
-                    of people, organizations, institutions, and their surrounding environment that exchange resources,
-                    influence one another, and function together as a system.</p>
-            </div>
-            <div class="ecosystem-tree-card" id="ecosystemTreeCard">
-                <div class="ecosystem-tree-root" id="ecosystemTreeRoot">
-                    <!-- Dynamically populated from json/ecosystem.json -->
-                </div>
-                <ul class="ecosystem-tree" id="ecosystemTree">
-                    <!-- Dynamically populated from json/ecosystem.json -->
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <!-- 3. Guides Section -->
-    <section id="guides" class="spa-section">
-        <div class="container section-content guides-section-content">
-            <h2 class="section-title">Guides (wip)</h2>
-            <p class="section-subtitle">Organized playbooks, technical workflows, and senior insights for UITS students
-            </p>
-
-            <div class="guides-controls">
-                <div class="guides-search-box">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                    <input type="text" id="guidesSearchInput" placeholder="Search guides (e.g., Drivesync, Senior)..."
-                        aria-label="Search guides">
-                </div>
-                <div class="guides-filter-pills" id="guidesFilterPills" role="tablist" aria-label="Guide categories">
-                    <button type="button" class="guides-filter-pill active" data-category="all">All</button>
-                    <button type="button" class="guides-filter-pill" data-category="general">General Guides</button>
-                    <button type="button" class="guides-filter-pill" data-category="senior">Senior Guides</button>
-                </div>
-            </div>
-
-            <div class="guides-container" id="guidesContainer">
-                <!-- Dynamically populated by JS -->
-            </div>
-        </div>
-    </section>
-
-    <!-- 4. About Section -->
-    <section id="about" class="spa-section">
-        <div class="container section-content">
-            <h2 class="section-title">About oU1TS</h2>
-            <p class="section-subtitle">Connect with our ecosystem</p>
-
-            <!-- Relocated Rationale Card -->
-            <div class="rationale-card">
-                <p class="rationale-paragraph">"oU1TS" is an initiative to build the foundation of an online
-                    student-centered community for UITS. We seek people who are inherently ambitious about their
-                    career and want to pursue a productive university life. No matter the struggles that lie in the
-                    face of reality.</p>
-
-                <p class="rationale-paragraph">Reach out to us in any of the social platforms (preferably
-                    Telegram/Discord) if you have any feedback or just want to talk about doing projects together.
-                </p>
-                <p class="rationale-signature"> Jazakumullahu Jhairan, o wanderers of life!</p>
-                <p style="text-align: right;"><a href="#auth" class="rationale-join-btn" id="rationaleJoinBtn">
-                        <i class="fa-solid fa-handshake" style="margin-right: 8px;"></i>Join oU1TS
-                    </a></p>
-            </div>
-
-            <div class="about-grid">
-                <div class="about-card">
-                    <h3 class="about-card-title">Social Ecosystem</h3>
-                    <p class="about-card-desc">Reach out, discuss ideas, and work on open-source projects together.
-                    </p>
-
-                    <div class="social-links">
-                        <a href="https://facebook.com/groups/1074592960836263/" class="social-link-btn facebook"
-                            target="_blank" rel="noopener noreferrer">
-                            <i class="fa-brands fa-facebook-f" style="font-size: 1.1rem; margin-right: 6px;"></i>
-                            Facebook
-                        </a>
-                        <a href="https://t.me/s/oUITS_ORnU" class="social-link-btn telegram" target="_blank"
-                            rel="noopener noreferrer">
-                            <i class="fa-brands fa-telegram" style="font-size: 1.1rem; margin-right: 6px;"></i>
-                            Telegram
-                        </a>
-                        <a href="https://github.com/oU1TS" class="social-link-btn github" target="_blank"
-                            rel="noopener noreferrer">
-                            <i class="fa-brands fa-github" style="font-size: 1.1rem; margin-right: 6px;"></i>
-                            GitHub
-                        </a>
-                        <a href="https://www.reddit.com/r/oU1TS/" class="social-link-btn reddit" target="_blank"
-                            rel="noopener noreferrer">
-                            <i class="fa-brands fa-reddit" style="font-size: 1.1rem; margin-right: 6px;"></i>
-                            Reddit
-                        </a>
-                        <a href="https://discord.gg/BdmArz6FHY" class="social-link-btn discord" target="_blank"
-                            rel="noopener noreferrer">
-                            <i class="fa-brands fa-discord" style="font-size: 1.1rem; margin-right: 6px;"></i>
-                            Discord
-                        </a>
-                        <a href="https://chat.whatsapp.com/JuETi70a7DeIk3gq3YSTea" class="social-link-btn whatsapp"
-                            target="_blank" rel="noopener noreferrer">
-                            <i class="fa-brands fa-whatsapp" style="font-size: 1.1rem; margin-right: 6px;"></i>
-                            WhatsApp
-                        </a>
-                    </div>
-                </div>
-
-                <div class="about-card">
-                    <h3 class="about-card-title">Development & Support</h3>
-                    <p class="about-card-desc">Crafted with care to assist the UITS student community in organizing,
-                        exploring, and implementing computational projects.</p>
-
-                    <div class="dev-info">
-                        <p class="attribution">Developed by: <a href="https://github.com/b1tranger" target="_blank"
-                                rel="noopener noreferrer" class="developer-link">b1tranger</a></p>
-                        <a href="https://b1tranger.netlify.app/index.html#support" class="support-btn" target="_blank"
-                            rel="noopener noreferrer">Support the Dev</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- About Section Footer Links -->
-            <div class="about-footer-links">
-                <a href="https://github.com/oU1TS/ou1ts.github.io" target="_blank" rel="noopener noreferrer"
-                    class="about-footer-link">
-                    <i class="fa-brands fa-github"></i> Source Code
-                </a>
-                <a href="https://b1tranger.netlify.app/render.html?file=https%3A%2F%2Fgithub.com%2FoU1TS%2Fou1ts.github.io%2Fblob%2Fmain%2Fdocumentation.md"
-                    target="_blank" rel="noopener noreferrer" class="about-footer-link">
-                    <i class="fa-solid fa-book-open"></i> Documentation
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- 5. User Registration/Login Section -->
-    <section id="auth" class="spa-section">
-        <div class="container section-content">
-            <div class="auth-page-header">
-                <h2 class="section-title">One account for all of oU1TS</h2>
-                <p class="section-subtitle">oU1TS uses central database for all of its initiatives</p>
-            </div>
-
-            <div class="auth-card">
-                <div class="auth-tabs">
-                    <button type="button" class="auth-tab active" id="tabLoginBtn">Login</button>
-                    <button type="button" class="auth-tab" id="tabRegisterBtn">Register</button>
-                </div>
-
-                <!-- Alert message box -->
-                <div class="auth-alert" id="authAlert" style="display: none;"></div>
-
-                <!-- Login Form -->
-                <form id="loginForm" class="auth-form active">
-                    <div class="form-group">
-                        <label for="loginEmail">Email Address</label>
-                        <div class="input-wrapper">
-                            <i class="fa-regular fa-envelope input-icon"></i>
-                            <input type="email" id="loginEmail" placeholder="you@uits.edu.bd" required
-                                autocomplete="email">
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <div class="form-label-row">
-                            <label for="loginPassword">Password</label>
-                            <button type="button" class="forgot-password-link" id="forgotPasswordBtn">Forgot
-                                Password?</button>
-                        </div>
-                        <div class="input-wrapper">
-                            <i class="fa-solid fa-lock input-icon"></i>
-                            <input type="password" id="loginPassword" placeholder="••••••••" required
-                                autocomplete="current-password">
-                        </div>
-                    </div>
-                    <button type="submit" class="auth-submit-btn">
-                        <span class="btn-text">Sign In</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </button>
-                </form>
-
-                <!-- Register Form -->
-                <form id="registerForm" class="auth-form">
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label for="registerName">Full Name</label>
-                            <div class="input-wrapper">
-                                <i class="fa-regular fa-user input-icon"></i>
-                                <input type="text" id="registerName" placeholder="John Doe" required
-                                    autocomplete="name">
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label for="registerEmail">Email Address</label>
-                            <div class="input-wrapper">
-                                <i class="fa-regular fa-envelope input-icon"></i>
-                                <input type="email" id="registerEmail" placeholder="student@uits.edu.bd" required
-                                    autocomplete="email">
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label for="registerPassword">Password</label>
-                            <div class="input-wrapper">
-                                <i class="fa-solid fa-lock input-icon"></i>
-                                <input type="password" id="registerPassword" placeholder="At least 6 characters"
-                                    required autocomplete="new-password" minlength="6">
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label for="registerStudentId">Student ID</label>
-                            <div class="input-wrapper">
-                                <i class="fa-solid fa-id-card input-icon"></i>
-                                <input type="text" id="registerStudentId" placeholder="e.g. 0432410005" required
-                                    pattern="^[0-9]+$" title="Student ID must contain only digits">
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label for="registerDept">Department</label>
-                            <div class="input-wrapper">
-                                <i class="fa-solid fa-graduation-cap input-icon"></i>
-                                <select id="registerDept" required>
-                                    <option value="" disabled selected>Select Department</option>
-                                    <option value="CSE">Computer Science & Engineering (CSE)</option>
-                                    <option value="IT">Information Technology (IT)</option>
-                                    <option value="EEE">Electrical & Electronic Engineering (EEE)</option>
-                                    <option value="Civil">Civil Engineering</option>
-                                    <option value="Pharmacy">Pharmacy</option>
-                                    <option value="BBA">Business Administration (BBA)</option>
-                                    <option value="English">English</option>
-                                    <option value="Law">Law</option>
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-                    <button type="submit" class="auth-submit-btn">
-                        <span class="btn-text">Create Account</span>
-                        <i class="fa-solid fa-user-plus"></i>
-                    </button>
-                </form>
-
-                <!-- Forgot Password Form -->
-                <form id="forgotPasswordForm" class="auth-form" style="display: none;">
-                    <div style="margin-bottom: 20px;">
-                        <h2
-                            style="font-size: 1.4rem; font-weight: 700; color: var(--text-primary); margin-bottom: 6px;">
-                            Reset Password</h2>
-                        <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.4;">Enter your
-                            registered email address and we will send you a password recovery link.</p>
-                    </div>
-                    <div class="form-group">
-                        <label for="forgotEmail">Email Address</label>
-                        <div class="input-wrapper">
-                            <i class="fa-regular fa-envelope input-icon"></i>
-                            <input type="email" id="forgotEmail" placeholder="you@uits.edu.bd" required
-                                autocomplete="email">
-                        </div>
-                    </div>
-                    <button type="submit" class="auth-submit-btn" id="sendResetLinkBtn">
-                        <span class="btn-text">Send Reset Link</span>
-                        <i class="fa-solid fa-paper-plane"></i>
-                    </button>
-                    <div style="text-align: center; margin-top: 15px;">
-                        <button type="button" class="back-to-login-btn" id="backToLoginBtn">
-                            <i class="fa-solid fa-arrow-left"></i> Back to Sign In
-                        </button>
-                    </div>
-                </form>
-
-                <!-- New Password Form (Appears when arriving via recovery link) -->
-                <form id="resetPasswordForm" class="auth-form" style="display: none;">
-                    <div style="margin-bottom: 20px;">
-                        <h2
-                            style="font-size: 1.4rem; font-weight: 700; color: var(--text-primary); margin-bottom: 6px;">
-                            Create New Password</h2>
-                        <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.4;">Please enter your
-                            new password below.</p>
-                    </div>
-                    <div class="form-group">
-                        <label for="newPassword">New Password</label>
-                        <div class="input-wrapper">
-                            <i class="fa-solid fa-lock input-icon"></i>
-                            <input type="password" id="newPassword" placeholder="At least 6 characters" required
-                                minlength="6" autocomplete="new-password">
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label for="confirmNewPassword">Confirm New Password</label>
-                        <div class="input-wrapper">
-                            <i class="fa-solid fa-lock input-icon"></i>
-                            <input type="password" id="confirmNewPassword" placeholder="Repeat new password" required
-                                minlength="6" autocomplete="new-password">
-                        </div>
-                    </div>
-                    <button type="submit" class="auth-submit-btn" id="saveNewPasswordBtn">
-                        <span class="btn-text">Update Password</span>
-                        <i class="fa-solid fa-check"></i>
-                    </button>
-                </form>
-
-                <div class="auth-divider" id="oauthDivider">
-                    <span>or continue with</span>
-                </div>
-
-                <!-- Social Login -->
-                <button type="button" class="oauth-btn" id="googleLoginBtn">
-                    <i class="fa-brands fa-google oauth-icon"></i>
-                    Sign In with Google
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <!-- 6. User Profile Section -->
-    <section id="profile" class="spa-section">
-        <div class="container section-content">
-            <div class="profile-page-header">
-                <h2 class="section-title">One account for all of oU1TS</h2>
-                <p class="section-subtitle">oU1TS uses central database for all of its initiatives</p>
-            </div>
-
-            <div class="profile-stage-wrapper" id="profileStageWrapper">
-                <div class="profile-card active-stage-window" id="profileCardWindow">
-                    <!-- Window Switcher to Dashboard (Left Arrowhead) -->
-                    <button type="button" class="window-switcher-btn to-dashboard" id="profileSwitchToDashboardBtn"
-                        title="Switch to Initiatives Metrics Dashboard"
-                        aria-label="Switch to Initiatives Metrics Dashboard">
-                        <i class="fa-solid fa-chevron-left"></i>
-                        <span class="switcher-tooltip">Initiatives Dashboard</span>
-                    </button>
-
-                    <!-- Profile Read View -->
-                    <div id="profileReadView">
-                        <!-- Incomplete Profile Warning Banner -->
-                        <div class="auth-alert warning" id="incompleteProfileBanner"
-                            style="display: none; margin-bottom: 20px;">
-                            <i class="fa-solid fa-triangle-exclamation" style="margin-right: 8px;"></i>
-                            <span>Your profile is incomplete. Please complete your details to unlock all platform
-                                features.</span>
-                        </div>
-                        <div class="profile-header">
-                            <div class="profile-avatar" id="profileAvatar">—</div>
-                            <h2 class="profile-name" id="displayName">—</h2>
-                            <p class="profile-tagline" id="displayDeptAndBatch">—</p>
-                            <div class="profile-badges" id="profileBadges">
-                                <span class="profile-badge">Root</span>
-                            </div>
-                        </div>
-
-                        <div class="profile-details-grid">
-                            <div class="detail-item">
-                                <span class="detail-label"><i class="fa-regular fa-envelope"></i> Email</span>
-                                <span class="detail-value" id="displayEmail">—</span>
-                            </div>
-                            <div class="detail-item">
-                                <span class="detail-label"><i class="fa-solid fa-id-card"></i> Student ID</span>
-                                <span class="detail-value" id="displayStudentId">—</span>
-                            </div>
-                            <div class="detail-item">
-                                <span class="detail-label"><i class="fa-solid fa-graduation-cap"></i> Department</span>
-                                <span class="detail-value" id="displayDept">—</span>
-                            </div>
-                            <div class="detail-item">
-                                <span class="detail-label"><i class="fa-solid fa-layer-group"></i> Batch</span>
-                                <span class="detail-value" id="displayBatch">—</span>
-                            </div>
-                            <div class="detail-item">
-                                <span class="detail-label"><i class="fa-solid fa-droplet"></i> Blood Group</span>
-                                <span class="detail-value" id="displayBlood">—</span>
-                            </div>
-                        </div>
-
-                        <div class="social-handles-container">
-                            <h3 class="social-header">Social Media Links</h3>
-                            <div class="social-grid">
-                                <a id="linkFacebook" href="#" target="_blank" rel="noopener noreferrer"
-                                    class="social-profile-link facebook disabled">
-                                    <i class="fa-brands fa-facebook-f"></i> Facebook
-                                </a>
-                                <a id="linkInstagram" href="#" target="_blank" rel="noopener noreferrer"
-                                    class="social-profile-link instagram disabled">
-                                    <i class="fa-brands fa-instagram"></i> Instagram
-                                </a>
-                                <a id="linkTelegram" href="#" target="_blank" rel="noopener noreferrer"
-                                    class="social-profile-link telegram disabled">
-                                    <i class="fa-brands fa-telegram"></i> Telegram
-                                </a>
-                                <a id="linkDiscord" href="#" target="_blank" rel="noopener noreferrer"
-                                    class="social-profile-link discord disabled">
-                                    <i class="fa-brands fa-discord"></i> Discord
-                                </a>
-                            </div>
-                        </div>
-
-                        <div class="profile-actions">
-                            <button type="button" class="profile-btn secondary-btn" id="editProfileBtn">
-                                <i class="fa-solid fa-pen-to-square"></i> Edit Profile
-                            </button>
-                            <button type="button" class="profile-btn danger-btn" id="logoutBtn">
-                                <i class="fa-solid fa-right-from-bracket"></i> Log Out
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Profile Edit Form -->
-                    <form id="profileEditForm" style="display: none;">
-                        <h2 class="edit-profile-title">Edit Profile Information</h2>
-                        <p class="edit-profile-subtitle">Please complete your details including Student ID, Department,
-                            Batch, Blood Group, and at least one social link.</p>
-
-                        <!-- Alert message box for edit -->
-                        <div class="auth-alert" id="profileAlert" style="display: none;"></div>
-
-                        <div class="form-grid">
-                            <div class="form-group">
-                                <label for="editName">Full Name</label>
-                                <div class="input-wrapper">
-                                    <i class="fa-regular fa-user input-icon"></i>
-                                    <input type="text" id="editName" placeholder="Full Name" required
-                                        autocomplete="name">
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <label for="editStudentId">Student ID</label>
-                                <div class="input-wrapper">
-                                    <i class="fa-solid fa-id-card input-icon"></i>
-                                    <input type="text" id="editStudentId" placeholder="Numeric Student ID" required
-                                        pattern="^[0-9]+$" title="Student ID must contain only digits">
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <label for="editDept">Department</label>
-                                <div class="input-wrapper">
-                                    <i class="fa-solid fa-graduation-cap input-icon"></i>
-                                    <select id="editDept" required>
-                                        <option value="" disabled>Select Department</option>
-                                        <option value="CSE">Computer Science & Engineering (CSE)</option>
-                                        <option value="IT">Information Technology (IT)</option>
-                                        <option value="EEE">Electrical & Electronic Engineering (EEE)</option>
-                                        <option value="Civil">Civil Engineering</option>
-                                        <option value="Pharmacy">Pharmacy</option>
-                                        <option value="BBA">Business Administration (BBA)</option>
-                                        <option value="English">English</option>
-                                        <option value="Law">Law</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <label for="editBatch">Batch</label>
-                                <div class="input-wrapper">
-                                    <i class="fa-solid fa-layer-group input-icon"></i>
-                                    <input type="text" id="editBatch" placeholder="e.g. 61" required>
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <label for="editBlood">Blood Group</label>
-                                <div class="input-wrapper">
-                                    <i class="fa-solid fa-droplet input-icon"></i>
-                                    <select id="editBlood" required>
-                                        <option value="" disabled selected>Select Blood Group</option>
-                                        <option value="A+">A+</option>
-                                        <option value="A-">A-</option>
-                                        <option value="B+">B+</option>
-                                        <option value="B-">B-</option>
-                                        <option value="AB+">AB+</option>
-                                        <option value="AB-">AB-</option>
-                                        <option value="O+">O+</option>
-                                        <option value="O-">O-</option>
-                                    </select>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="social-edit-container">
-                            <h3 class="social-header">Social Links / Handles <span
-                                    style="font-size: 0.8rem; font-weight: 400; color: var(--text-muted);">(At least 1
-                                    required)</span></h3>
-                            <div class="form-grid">
-                                <div class="form-group">
-                                    <label for="editFacebook"><i class="fa-brands fa-facebook-f"></i> Facebook Profile
-                                        URL</label>
-                                    <div class="input-wrapper">
-                                        <input type="url" id="editFacebook" placeholder="https://facebook.com/username">
-                                    </div>
-                                </div>
-                                <div class="form-group">
-                                    <label for="editInstagram"><i class="fa-brands fa-instagram"></i> Instagram Profile
-                                        URL</label>
-                                    <div class="input-wrapper">
-                                        <input type="url" id="editInstagram"
-                                            placeholder="https://instagram.com/username">
-                                    </div>
-                                </div>
-                                <div class="form-group">
-                                    <label for="editTelegram"><i class="fa-brands fa-telegram"></i> Telegram Username /
-                                        Link</label>
-                                    <div class="input-wrapper">
-                                        <input type="text" id="editTelegram"
-                                            placeholder="e.g. t.me/username or username">
-                                    </div>
-                                </div>
-                                <div class="form-group">
-                                    <label for="editDiscord"><i class="fa-brands fa-discord"></i> Discord Handle</label>
-                                    <div class="input-wrapper">
-                                        <input type="text" id="editDiscord"
-                                            placeholder="e.g. username#1234 or username">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="profile-actions">
-                            <button type="submit" class="profile-btn success-btn">
-                                <i class="fa-solid fa-floppy-disk"></i> Save Changes
-                            </button>
-                            <button type="button" class="profile-btn secondary-btn" id="cancelEditBtn">
-                                <i class="fa-solid fa-xmark"></i> Cancel
-                            </button>
-                        </div>
-                    </form>
-                </div>
-
-                <!-- Initiatives Performance Metrics Dashboard Window -->
-                <div class="dashboard-card inactive-stage-window" id="initiativesDashboardCard" style="display: none;">
-                    <!-- Window Switcher to Profile (Right Arrowhead) -->
-                    <button type="button" class="window-switcher-btn to-profile" id="dashboardSwitchToProfileBtn"
-                        title="Back to User Profile" aria-label="Back to User Profile">
-                        <span class="switcher-tooltip">Back to Profile</span>
-                        <i class="fa-solid fa-chevron-right"></i>
-                    </button>
-
-                    <div class="dashboard-header">
-                        <div class="dashboard-title-row">
-                            <div class="dashboard-icon-badge">
-                                <i class="fa-solid fa-chart-line"></i>
-                            </div>
-                            <div class="dashboard-title-group">
-                                <h2 class="dashboard-title">Initiatives Performance Metrics</h2>
-                                <p class="dashboard-subtitle">Contextual telemetry & operational status across all
-                                    primary services</p>
-                            </div>
-                        </div>
-                        <div class="dashboard-aggregate-stats">
-                            <div class="agg-stat-pill">
-                                <span class="agg-stat-num" id="aggActiveCount">13</span>
-                                <span class="agg-stat-label">Active Initiatives</span>
-                            </div>
-                            <div class="agg-stat-pill">
-                                <span class="agg-stat-num" id="aggSystemHealth">99.8%</span>
-                                <span class="agg-stat-label">System Health</span>
-                            </div>
-                            <div class="agg-stat-pill">
-                                <span class="agg-stat-num" id="aggMonthlyImpact">45k+</span>
-                                <span class="agg-stat-label">Monthly Impact</span>
-                            </div>
-                            <div class="agg-stat-pill">
-                                <span class="agg-stat-num" id="aggOpenEco">100%</span>
-                                <span class="agg-stat-label">Open Ecosystem</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project Metrics Grid & Mobile Gallery View -->
-                    <div class="metrics-stage-container">
-                        <div class="project-metrics-grid" id="projectMetricsGrid">
-                            <!-- Dynamically populated by JS from primaryProjects & metrics registry -->
-                        </div>
-
-                        <!-- Mobile Gallery Navigation Controls & Quick Jump Button -->
-                        <div class="metrics-gallery-controls" id="metricsGalleryControls">
-                            <button type="button" class="window-switcher-btn quick-jump-btn" id="dashboardQuickJumpBtn"
-                                title="All Initiatives Directory" aria-label="All Initiatives Directory">
-                                <i class="fa-solid fa-layer-group"></i>
-                                <span class="switcher-tooltip">All Initiatives</span>
-                            </button>
-                            <button type="button" class="gallery-nav-btn prev-btn" id="metricsGalleryPrevBtn"
-                                aria-label="Previous Initiative" title="Previous Initiative">
-                                <i class="fa-solid fa-chevron-left"></i>
-                            </button>
-                            <div class="gallery-counter-pill" id="metricsGalleryCounter">
-                                <span class="gallery-counter-current" id="galleryCurrentIndex">01</span>
-                                <span class="gallery-counter-divider">/</span>
-                                <span class="gallery-counter-total" id="galleryTotalCount">13</span>
-                            </div>
-                            <button type="button" class="gallery-nav-btn next-btn" id="metricsGalleryNextBtn"
-                                aria-label="Next Initiative" title="Next Initiative">
-                                <i class="fa-solid fa-chevron-right"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Initiative Detail Modal (Small Glassmorphic Card Overlay) -->
-    <div class="initiative-detail-modal" id="initiativeDetailModal" style="display: none;" aria-hidden="true"
-        role="dialog" aria-labelledby="initiativeModalTitle">
-        <div class="initiative-modal-backdrop" id="initiativeModalBackdrop"></div>
-        <div class="initiative-modal-dialog">
-            <button type="button" class="initiative-modal-close-btn" id="closeInitiativeModalBtn"
-                aria-label="Close initiative details">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <div class="initiative-modal-surface">
-                <div class="initiative-modal-banner" id="initiativeModalBanner">
-                    <div class="initiative-modal-banner-overlay"></div>
-                    <div class="initiative-modal-banner-content">
-                        <div class="initiative-modal-icon" id="initiativeModalIcon">
-                            <i class="fa-solid fa-globe"></i>
-                        </div>
-                        <span class="initiative-modal-category" id="initiativeModalCategory">Initiative</span>
-                    </div>
-                </div>
-
-                <div class="initiative-modal-body">
-                    <h3 class="initiative-modal-title" id="initiativeModalTitle">Initiative Name</h3>
-                    <p class="initiative-modal-motto" id="initiativeModalMotto"></p>
-                    <p class="initiative-modal-desc" id="initiativeModalDesc"></p>
-
-                    <div class="initiative-modal-links-section">
-                        <div class="initiative-modal-website-wrap" id="initiativeModalWebsiteWrap">
-                            <!-- Website link populated dynamically by JS -->
-                        </div>
-
-                        <div class="initiative-platforms-block">
-                            <span class="initiative-platforms-label">Related Platforms</span>
-                            <div class="initiative-modal-platforms" id="initiativeModalPlatforms">
-                                <!-- Facebook, Discord, WhatsApp links populated dynamically by JS -->
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <svg class="initiative-modal-sketch-frame" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                <path class="sketch-stroke-primary" vector-effect="non-scaling-stroke" filter="url(#sketch-rough-edge)"
-                    d="M 15,15 Q 50,0 85,15 Q 100,50 85,85 Q 50,100 15,85 Q 0,50 15,15 Z" />
-                <path class="sketch-stroke-secondary" vector-effect="non-scaling-stroke" filter="url(#sketch-rough-edge)"
-                    d="M 15.6,14.4 Q 50.4,0.8 84.5,15.5 Q 99.2,50.3 84.6,84.6 Q 49.7,99.3 15.4,84.5 Q 0.7,49.8 15.6,14.4 Z" />
-            </svg>
-        </div>
-    </div>
-
-    <!-- Quick Jump Initiatives Directory Modal (Full Viewport Overlay) -->
-    <div class="metrics-jump-modal" id="metricsJumpModal" style="display: none;" aria-hidden="true" role="dialog"
-        aria-labelledby="metricsModalTitle">
-        <div class="metrics-modal-backdrop" id="metricsModalBackdrop"></div>
-        <div class="metrics-modal-dialog">
-            <div class="metrics-modal-header">
-                <div class="metrics-modal-title-wrap">
-                    <div class="metrics-modal-icon">
-                        <i class="fa-solid fa-layer-group"></i>
-                    </div>
-                    <div>
-                        <h3 class="metrics-modal-title" id="metricsModalTitle">Initiatives Directory</h3>
-                        <p class="metrics-modal-subtitle">Jump directly to any initiative's metrics</p>
-                    </div>
-                </div>
-                <button type="button" class="metrics-modal-close-btn" id="closeMetricsModalBtn"
-                    aria-label="Close directory modal">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <div class="metrics-modal-search-wrap">
-                <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                <input type="text" id="metricsModalSearch" placeholder="Search initiatives by name or category..."
-                    autocomplete="off">
-            </div>
-            <div class="metrics-modal-list" id="metricsModalList">
-                <!-- Populated dynamically by JS -->
-            </div>
-        </div>
-    </div>
-
-
-    <!-- SVG Squircle clip-path & hand-drawn rough edge filter container -->
-    <svg width="0" height="0" style="position: absolute;">
-        <defs>
-            <clipPath id="squircle-clip" clipPathUnits="objectBoundingBox">
-                <path d="M 0.15,0.15 Q 0.5,0 0.85,0.15 Q 1,0.5 0.85,0.85 Q 0.5,1 0.15,0.85 Q 0,0.5 0.15,0.15 Z" />
-            </clipPath>
-            <clipPath id="squircle-rough-clip" clipPathUnits="objectBoundingBox">
-                <path
-                    d="M 0.12,0.12 C 0.28,0.02 0.42,0.008 0.52,0.005 C 0.66,0.012 0.78,0.035 0.88,0.12 C 0.965,0.24 0.992,0.38 0.995,0.51 C 0.99,0.66 0.96,0.79 0.88,0.88 C 0.75,0.965 0.62,0.992 0.49,0.995 C 0.34,0.988 0.21,0.96 0.12,0.88 C 0.035,0.75 0.008,0.61 0.005,0.48 C 0.01,0.33 0.04,0.21 0.12,0.12 Z" />
-            </clipPath>
-            <filter id="sketch-rough-edge" x="-10%" y="-10%" width="120%" height="120%">
-                <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="7" result="noise" />
-                <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G" />
-            </filter>
-        </defs>
-    </svg>
-
-    <!-- Supabase Client & Environment Config -->
-    <script src="env-config.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="index.js"></script>
+  <script>
+    window.addEventListener('scroll', () => document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20), { passive: true });
+    document.getElementById('mobileBtn').addEventListener('click', () => document.getElementById('mobileDrawer').classList.toggle('open'));
+  </script>
+  <script src="demo-nav.js?v=navy6"></script>
 </body>
-
 </html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Question Bank — oU1TS | UITS Student Ecosystem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="demo-shared.css?v=navy6" />
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="wrap nav-inner">
+      <a href="index.html" class="brand"><span class="brand-ribbon">oU1</span><span>oU1TS</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="portals.html">Portals</a>
+        <a href="qbank.html" class="active">Question Bank</a>
+        <a href="course-mastery.html">Course Mastery</a>
+        <a href="events.html">Events</a>
+        <a href="clubs.html">oU1TS Community</a>
+        <a href="achievements.html">Achievements</a>
+        <a href="careers.html">Careers</a>
+        <a href="others.html">Others</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="auth.html" class="pill-btn">Login</a>
+        <a href="auth.html#signup" class="pill-btn ice">Join oU1TS →</a>
+        <button class="mobile-btn" id="mobileBtn" type="button">☰</button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-drawer" id="mobileDrawer">
+    <a href="index.html">Home</a><a href="portals.html">Portals</a><a href="qbank.html">Question Bank</a><a href="course-mastery.html">Course Mastery</a><a href="events.html">Events</a><a href="clubs.html">oU1TS Community</a><a href="achievements.html">Achievements</a><a href="careers.html">Careers</a><a href="others.html">Others</a><a href="auth.html">Student Access</a>
+  </nav>
+
+  <main class="wrap">
+    <section class="hero" style="padding-bottom: 28px;">
+      <h1 style="font-size: clamp(2rem, 4.2vw, 3.2rem);">UITS <span class="glow-word">QUESTION BANK</span></h1>
+      <p class="hero-sub">Previous semester mid-term and final question papers organized by UITS department.</p>
+      <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 8px;">
+        <a href="https://ou1ts.github.io/qbank/" target="_blank" rel="noopener noreferrer" class="pill-btn ice">Open Question Bank Portal →</a>
+      </div>
+    </section>
+
+    <div class="sub-grid">
+      <article class="preview-card" style="cursor: pointer;" onclick="window.open('https://ou1ts.github.io/qbank/?dept=CSE#explorer', '_blank', 'noopener')">
+        <div class="preview-media"><img id="imgCse" alt="CSE Department" /></div>
+        <div class="info-card" style="margin-top: 8px;"><span class="micro-badge">ENGINEERING</span><h3>CSE Department</h3><p>Past mid-term and final papers for Data Structures, Algorithms, DBMS, OS, and Software Engineering. <span style="color: var(--ice); display: inline-block; margin-top: 6px;">Browse CSE Questions →</span></p></div>
+      </article>
+      <article class="preview-card" style="cursor: pointer;" onclick="window.open('https://ou1ts.github.io/qbank/?dept=EEE#explorer', '_blank', 'noopener')">
+        <div class="preview-media"><img id="imgEee" alt="EEE Department" /></div>
+        <div class="info-card" style="margin-top: 8px;"><span class="micro-badge">ENGINEERING</span><h3>EEE Department</h3><p>Electrical circuits, electronics, power systems, and signal processing semester question archives. <span style="color: var(--ice); display: inline-block; margin-top: 6px;">Browse EEE Questions →</span></p></div>
+      </article>
+      <article class="preview-card" style="cursor: pointer;" onclick="window.open('https://ou1ts.github.io/qbank/?dept=BBA#explorer', '_blank', 'noopener')">
+        <div class="preview-media"><img id="imgBba" alt="BBA Department" /></div>
+        <div class="info-card" style="margin-top: 8px;"><span class="micro-badge">BUSINESS</span><h3>BBA Department</h3><p>Accounting, finance, marketing, and management past exam question papers and case studies. <span style="color: var(--ice); display: inline-block; margin-top: 6px;">Browse BBA Questions →</span></p></div>
+      </article>
+      <article class="preview-card" style="cursor: pointer;" onclick="window.open('https://ou1ts.github.io/qbank/?dept=Civil#explorer', '_blank', 'noopener')">
+        <div class="preview-media"><img id="imgCivil" alt="Civil Department" /></div>
+        <div class="info-card" style="margin-top: 8px;"><span class="micro-badge">ENGINEERING</span><h3>Civil Department</h3><p>Structural analysis, surveying, fluid mechanics, and civil engineering semester question sets. <span style="color: var(--ice); display: inline-block; margin-top: 6px;">Browse Civil Questions →</span></p></div>
+      </article>
+      <article class="preview-card" style="cursor: pointer;" onclick="window.open('https://ou1ts.github.io/qbank/?dept=English#explorer', '_blank', 'noopener')">
+        <div class="preview-media"><img id="imgEng" alt="English Department" /></div>
+        <div class="info-card" style="margin-top: 8px;"><span class="micro-badge">HUMANITIES</span><h3>English Department</h3><p>Literature, linguistics, academic writing, and applied English course question archives. <span style="color: var(--ice); display: inline-block; margin-top: 6px;">Browse English Questions →</span></p></div>
+      </article>
+      <article class="preview-card" style="cursor: pointer;" onclick="window.open('https://ou1ts.github.io/qbank/?dept=Pharmacy#explorer', '_blank', 'noopener')">
+        <div class="preview-media"><img id="imgPharm" alt="Pharmacy Department" /></div>
+        <div class="info-card" style="margin-top: 8px;"><span class="micro-badge">HEALTH SCIENCES</span><h3>Pharmacy Department</h3><p>Pharmaceutical chemistry, pharmacology, and clinical pharmacy past exam papers. <span style="color: var(--ice); display: inline-block; margin-top: 6px;">Browse Pharmacy Questions →</span></p></div>
+      </article>
+      <article class="preview-card" style="cursor: pointer;" onclick="window.open('https://ou1ts.github.io/qbank/?dept=Law#explorer', '_blank', 'noopener')">
+        <div class="preview-media"><img id="imgLaw" alt="Law Department" /></div>
+        <div class="info-card" style="margin-top: 8px;"><span class="micro-badge">LAW</span><h3>Law Department</h3><p>Constitutional law, jurisprudence, criminal &amp; civil procedure semester question banks. <span style="color: var(--ice); display: inline-block; margin-top: 6px;">Browse Law Questions →</span></p></div>
+      </article>
+    </div>
+
+    <footer><span>© 2026 oU1TS</span><span><a href="index.html" style="color: var(--ink-soft); text-decoration: none;">← Back to Home</a></span></footer>
+  </main>
+
+  <script>
+    const deptSvg = body => 'data:image/svg+xml;utf8,' + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250"><rect width="400" height="250" fill="#070709"/><rect x="16" y="16" width="368" height="218" rx="12" fill="none" stroke="rgba(255,255,255,0.12)"/>${body}</svg>`
+    );
+
+    document.getElementById('imgCse').src = deptSvg(
+      `<text x="115" y="138" fill="#38bdf8" font-family="monospace" font-size="54" font-weight="700">{ }</text>
+       <circle cx="255" cy="86" r="10" fill="#2dd4bf"/><circle cx="222" cy="146" r="9" fill="none" stroke="#38bdf8" stroke-width="2.5"/><circle cx="288" cy="146" r="9" fill="none" stroke="#fbbf24" stroke-width="2.5"/>
+       <line x1="255" y1="96" x2="222" y2="137" stroke="#38bdf8" stroke-width="2"/><line x1="255" y1="96" x2="288" y2="137" stroke="#fbbf24" stroke-width="2"/>`
+    );
+
+    document.getElementById('imgEee').src = deptSvg(
+      `<path d="M55 125 H110 L132 82 L158 168 L184 82 L210 168 L232 125 H275" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linejoin="round"/>
+       <circle cx="315" cy="125" r="24" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+       <path d="M303 125 Q315 103 327 125 T351 125" fill="none" stroke="#fbbf24" stroke-width="2"/>`
+    );
+
+    document.getElementById('imgBba').src = deptSvg(
+      `<rect x="105" y="135" width="32" height="55" rx="4" fill="rgba(52,211,153,0.35)"/>
+       <rect x="155" y="105" width="32" height="85" rx="4" fill="rgba(52,211,153,0.65)"/>
+       <rect x="205" y="75" width="32" height="115" rx="4" fill="#34d399"/>
+       <rect x="255" y="55" width="32" height="135" rx="4" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+       <path d="M95 110 L170 80 L225 58 L285 38" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="5 4"/>`
+    );
+
+    document.getElementById('imgCivil').src = deptSvg(
+      `<line x1="55" y1="175" x2="345" y2="175" stroke="#fb923c" stroke-width="3"/>
+       <line x1="125" y1="68" x2="125" y2="175" stroke="#fb923c" stroke-width="3.5"/>
+       <line x1="275" y1="68" x2="275" y2="175" stroke="#fb923c" stroke-width="3.5"/>
+       <path d="M55 175 Q125 68 200 138 Q275 68 345 175" fill="none" stroke="#fde68a" stroke-width="2.5"/>
+       <line x1="160" y1="118" x2="160" y2="175" stroke="rgba(56,189,248,0.6)" stroke-width="1.5"/>
+       <line x1="200" y1="138" x2="200" y2="175" stroke="rgba(56,189,248,0.6)" stroke-width="1.5"/>
+       <line x1="240" y1="118" x2="240" y2="175" stroke="rgba(56,189,248,0.6)" stroke-width="1.5"/>`
+    );
+
+    document.getElementById('imgEng').src = deptSvg(
+      `<path d="M110 72 C155 72 185 84 200 98 C215 84 245 72 290 72 V176 C245 176 215 186 200 198 C185 186 155 176 110 176 Z" fill="rgba(244,114,182,0.08)" stroke="#f472b6" stroke-width="2.8" stroke-linejoin="round"/>
+       <line x1="200" y1="98" x2="200" y2="198" stroke="#fde68a" stroke-width="2"/>
+       <text x="134" y="138" fill="#fde68a" font-family="serif" font-style="italic" font-size="34">Aa</text>`
+    );
+
+    document.getElementById('imgPharm').src = deptSvg(
+      `<polygon points="200,56 248,84 248,140 200,168 152,140 152,84" fill="rgba(45,212,191,0.1)" stroke="#2dd4bf" stroke-width="2.8"/>
+       <circle cx="200" cy="112" r="18" fill="none" stroke="#38bdf8" stroke-width="2"/>
+       <line x1="200" y1="100" x2="200" y2="124" stroke="#f43f5e" stroke-width="2.5"/>
+       <line x1="188" y1="112" x2="212" y2="112" stroke="#f43f5e" stroke-width="2.5"/>
+       <line x1="248" y1="140" x2="288" y2="164" stroke="#2dd4bf" stroke-width="2.5"/>
+       <line x1="152" y1="140" x2="112" y2="164" stroke="#2dd4bf" stroke-width="2.5"/>`
+    );
+
+    document.getElementById('imgLaw').src = deptSvg(
+      `<line x1="200" y1="54" x2="200" y2="188" stroke="#fbbf24" stroke-width="3"/>
+       <line x1="158" y1="188" x2="242" y2="188" stroke="#fbbf24" stroke-width="3"/>
+       <line x1="118" y1="84" x2="282" y2="84" stroke="#60a5fa" stroke-width="2.8"/>
+       <path d="M118 84 L94 142 H142 Z" fill="rgba(96,165,250,0.14)" stroke="#60a5fa" stroke-width="2.2"/>
+       <path d="M282 84 L258 142 H306 Z" fill="rgba(251,191,36,0.14)" stroke="#fbbf24" stroke-width="2.2"/>`
+    );
+
+    window.addEventListener('scroll', () => document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20), { passive: true });
+    document.getElementById('mobileBtn').addEventListener('click', () => document.getElementById('mobileDrawer').classList.toggle('open'));
+  </script>
+  <script src="demo-nav.js?v=navy6"></script>
+</body>
+</html>

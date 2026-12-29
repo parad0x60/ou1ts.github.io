@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Achievements — oU1TS | UITS Student Ecosystem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="demo-shared.css?v=navy6" />
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="wrap nav-inner">
+      <a href="index.html" class="brand"><span class="brand-ribbon">oU1</span><span>oU1TS</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="portals.html">Portals</a>
+        <a href="qbank.html">Question Bank</a>
+        <a href="course-mastery.html">Course Mastery</a>
+        <a href="events.html">Events</a>
+        <a href="clubs.html">oU1TS Community</a>
+        <a href="achievements.html" class="active">Achievements</a>
+        <a href="careers.html">Careers</a>
+        <a href="others.html">Others</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="auth.html" class="pill-btn">Login</a>
+        <a href="auth.html#signup" class="pill-btn ice">Join oU1TS →</a>
+        <button class="mobile-btn" id="mobileBtn" type="button">☰</button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-drawer" id="mobileDrawer">
+    <a href="index.html">Home</a><a href="portals.html">Portals</a><a href="qbank.html">Question Bank</a><a href="course-mastery.html">Course Mastery</a><a href="events.html">Events</a><a href="clubs.html">oU1TS Community</a><a href="achievements.html">Achievements</a><a href="careers.html">Careers</a><a href="others.html">Others</a><a href="auth.html">Student Access</a>
+  </nav>
+
+  <main class="wrap">
+    <section class="hero" style="padding-bottom: 28px;">
+      <h1 style="font-size: clamp(2rem, 4.2vw, 3.2rem);">ACHIEVEMENTS <span class="glow-word">WALL</span></h1>
+      <p class="hero-sub">Celebrating UITS contest finalists, open-source builders, and research milestones.</p>
+    </section>
+    <div class="sub-grid">
+      <div class="info-card"><span class="micro-badge">COMPETITIVE PROGRAMMING</span><h3>ICPC &amp; National Contests</h3><p>Student teams representing UITS across regional and national algorithmic programming contests.</p></div>
+      <div class="info-card"><span class="micro-badge">OPEN SOURCE</span><h3>23+ Live Student Portals</h3><p>Built and maintained by UITS students using modern web and Supabase architectures.</p></div>
+      <div class="info-card"><span class="micro-badge">RESEARCH</span><h3>Robotics &amp; IoT Prototypes</h3><p>Hardware automation, embedded systems, and student research papers published by UITS labs.</p></div>
+    </div>
+    <footer><span>© 2026 oU1TS</span><span><a href="index.html" style="color: var(--ink-soft); text-decoration: none;">← Back to Home</a></span></footer>
+  </main>
+  <script>
+    window.addEventListener('scroll', () => document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20), { passive: true });
+    document.getElementById('mobileBtn').addEventListener('click', () => document.getElementById('mobileDrawer').classList.toggle('open'));
+  </script>
+  <script src="demo-nav.js?v=navy6"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Careers — oU1TS | UITS Student Ecosystem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="demo-shared.css?v=navy6" />
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="wrap nav-inner">
+      <a href="index.html" class="brand"><span class="brand-ribbon">oU1</span><span>oU1TS</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="portals.html">Portals</a>
+        <a href="qbank.html">Question Bank</a>
+        <a href="course-mastery.html">Course Mastery</a>
+        <a href="events.html">Events</a>
+        <a href="clubs.html">oU1TS Community</a>
+        <a href="achievements.html">Achievements</a>
+        <a href="careers.html" class="active">Careers</a>
+        <a href="others.html">Others</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="auth.html" class="pill-btn">Login</a>
+        <a href="auth.html#signup" class="pill-btn ice">Join oU1TS →</a>
+        <button class="mobile-btn" id="mobileBtn" type="button">☰</button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-drawer" id="mobileDrawer">
+    <a href="index.html">Home</a><a href="portals.html">Portals</a><a href="qbank.html">Question Bank</a><a href="course-mastery.html">Course Mastery</a><a href="events.html">Events</a><a href="clubs.html">oU1TS Community</a><a href="achievements.html">Achievements</a><a href="careers.html">Careers</a><a href="others.html">Others</a><a href="auth.html">Student Access</a>
+  </nav>
+
+  <main class="wrap">
+    <section class="hero" style="padding-bottom: 28px;">
+      <h1 style="font-size: clamp(2rem, 4.2vw, 3.2rem);">STUDENT <span class="glow-word">CAREERS</span></h1>
+      <p class="hero-sub">Internships, tech job boards, portfolio reviews, and interview prep for UITS students.</p>
+    </section>
+    <div class="sub-grid">
+      <article class="preview-card" style="cursor: pointer;" onclick="window.open('https://ou1ts.github.io/job/', '_blank', 'noopener')">
+        <div class="preview-media"><img src="doc/image/UITS_Job_Hunters.jpg" alt="UITS Job Hunters" /></div>
+        <div class="info-card" style="margin-top: 8px;"><span class="micro-badge">OPPORTUNITIES</span><h3>UITS Job Hunters</h3><p>Curated internship alerts, junior developer openings, and alumni referrals. <span style="color: var(--ice);">Open Portal →</span></p></div>
+      </article>
+      <div class="info-card"><span class="micro-badge">PORTFOLIO</span><h3>Resume &amp; GitHub Reviews</h3><p>Peer and senior feedback on technical resumes, LinkedIn profiles, and open-source repos.</p></div>
+      <div class="info-card"><span class="micro-badge">INTERVIEWS</span><h3>Mock Tech Interviews</h3><p>DSA, system design, and behavioral interview practice sessions.</p></div>
+    </div>
+    <footer><span>© 2026 oU1TS</span><span><a href="index.html" style="color: var(--ink-soft); text-decoration: none;">← Back to Home</a></span></footer>
+  </main>
+  <script>
+    window.addEventListener('scroll', () => document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20), { passive: true });
+    document.getElementById('mobileBtn').addEventListener('click', () => document.getElementById('mobileDrawer').classList.toggle('open'));
+  </script>
+  <script src="demo-nav.js?v=navy6"></script>
+</body>
+</html>
