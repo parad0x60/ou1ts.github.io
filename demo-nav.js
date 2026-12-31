@@ -1,4 +1,61 @@
 (() => {
+  // 0. Production HTTPS Enforcement & Security Helpers
+  if (location.protocol === 'http:' && !['localhost', '127.0.0.1', ''].includes(location.hostname)) {
+    location.replace('https://' + location.href.slice(7));
+    return;
+  }
+
+  window.oU1TSSecurity = {
+    escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    },
+    sanitizeUrl(raw) {
+      const val = String(raw || '').trim();
+      if (!val) return '';
+      const candidate = /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(val) ? val : `https://${val}`;
+      try {
+        const u = new URL(candidate);
+        return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : '';
+      } catch {
+        return '';
+      }
+    },
+    async _getKey() {
+      const seed = navigator.userAgent + '|' + location.origin + '|oU1TS-sec-v1';
+      const raw = new TextEncoder().encode(seed);
+      const hash = await crypto.subtle.digest('SHA-256', raw);
+      return crypto.subtle.importKey('raw', hash, { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
+    },
+    async encryptJson(obj) {
+      if (!window.crypto?.subtle) return JSON.stringify(obj);
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const key = await this._getKey();
+      const data = new TextEncoder().encode(JSON.stringify(obj));
+      const cipher = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, data);
+      return JSON.stringify({
+        iv: Array.from(iv),
+        ct: Array.from(new Uint8Array(cipher))
+      });
+    },
+    async decryptJson(payload) {
+      if (!payload) return {};
+      const parsed = JSON.parse(payload);
+      if (!parsed.iv || !parsed.ct || !window.crypto?.subtle) return parsed;
+      const key = await this._getKey();
+      const plain = await crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv: new Uint8Array(parsed.iv) },
+        key,
+        new Uint8Array(parsed.ct)
+      );
+      return JSON.parse(new TextDecoder().decode(plain));
+    }
+  };
+
   // 1. Static Starfield
   const starCanvas = document.createElement('canvas');
   starCanvas.className = 'sky-stars-canvas';

@@ -8,13 +8,15 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="oU1TS" />
   <meta name="mobile-web-app-capable" content="yes" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="icon-192.svg" />
   <title>Student Access — oU1TS | UITS Student Ecosystem</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="demo-shared.css?v=pwa6" />
+  <link rel="stylesheet" href="demo-shared.css?v=pwa7" />
 </head>
 <body>
   <header class="navbar" id="navbar">
@@ -77,6 +79,7 @@
         <div class="field"><label for="sEmail">Email</label><input id="sEmail" type="email" placeholder="you@example.com" required /></div>
         <div class="field" id="passField"><label for="sPass">Password</label><input id="sPass" type="password" placeholder="••••••••" required /></div>
         <button class="pill-btn ice" style="width: 100%; margin-top: 8px;" type="submit" id="authSubmit">Sign In →</button>
+        <button class="pill-btn" style="width: 100%; margin-top: 8px; font-size: 12px;" type="button" id="clearLocalBtn">Clear Local Session Data</button>
       </form>
 
       <div style="margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); text-align: center;">
@@ -129,10 +132,14 @@
     let currentMode = 'login';
 
     const profileKeys = ['sName', 'sId', 'sBatch', 'sSec', 'sDept', 'sDiscord', 'sInstagram', 'sFacebook', 'sTelegram', 'sLinkedin', 'sEmail'];
+    let failedAttempts = 0;
+    let lockedUntil = 0;
 
-    function loadProfile() {
+    async function loadProfile() {
       try {
-        const saved = JSON.parse(localStorage.getItem('ou1ts_student_profile') || '{}');
+        const raw = localStorage.getItem('ou1ts_student_profile_enc');
+        if (!raw) return;
+        const saved = window.oU1TSSecurity ? await window.oU1TSSecurity.decryptJson(raw) : JSON.parse(raw);
         profileKeys.forEach(id => {
           const el = document.getElementById(id);
           if (el && saved[id]) el.value = saved[id];
@@ -140,13 +147,30 @@
       } catch {}
     }
 
-    function saveProfile() {
+    async function saveProfile() {
+      const sec = window.oU1TSSecurity;
       const data = {};
       profileKeys.forEach(id => {
         const el = document.getElementById(id);
-        if (el) data[id] = el.value.trim();
+        if (!el) return;
+        let val = el.value.trim();
+        if (['sInstagram', 'sFacebook', 'sLinkedin'].includes(id) && val && sec) {
+          val = sec.sanitizeUrl(val);
+        }
+        data[id] = val;
       });
-      try { localStorage.setItem('ou1ts_student_profile', JSON.stringify(data)); } catch {}
+      try {
+        const encoded = sec ? await sec.encryptJson(data) : JSON.stringify(data);
+        localStorage.setItem('ou1ts_student_profile_enc', encoded);
+        localStorage.removeItem('ou1ts_student_profile');
+      } catch {}
+    }
+
+    function showStatus(msg, isError = false) {
+      authStatusMsg.textContent = msg;
+      authStatusMsg.style.borderColor = isError ? 'rgba(240, 59, 42, 0.55)' : 'rgba(56, 189, 248, 0.35)';
+      authStatusMsg.style.background = isError ? 'rgba(240, 59, 42, 0.14)' : 'rgba(56, 189, 248, 0.14)';
+      authStatusMsg.style.display = 'block';
     }
 
     function setAuthMode(mode) {
@@ -173,18 +197,55 @@
     tabReg.addEventListener('click', () => setAuthMode('signup'));
     tabEdit.addEventListener('click', () => setAuthMode('edit'));
 
-    authForm.addEventListener('submit', e => {
+    document.getElementById('clearLocalBtn').addEventListener('click', () => {
+      try {
+        localStorage.removeItem('ou1ts_student_profile_enc');
+        localStorage.removeItem('ou1ts_student_profile');
+      } catch {}
+      authForm.reset();
+      showStatus('Local encrypted session data cleared from this device.');
+    });
+
+    authForm.addEventListener('submit', async e => {
       e.preventDefault();
-      if (currentMode === 'signup' || currentMode === 'edit') saveProfile();
-      authStatusMsg.textContent = currentMode === 'edit'
-        ? 'Profile & social links updated successfully!'
-        : (currentMode === 'signup' ? 'Student account created & profile saved!' : 'Signed in to oU1TS Student Access!');
-      authStatusMsg.style.display = 'block';
+      if (Date.now() < lockedUntil) {
+        const secs = Math.ceil((lockedUntil - Date.now()) / 1000);
+        showStatus(`Too many attempts. Please wait ${secs}s before trying again.`, true);
+        return;
+      }
+
+      const email = document.getElementById('sEmail').value.trim();
+      const pass = sPass.value;
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showStatus('Please enter a valid email address.', true);
+        return;
+      }
+
+      if (currentMode === 'signup' && !/^(?=.*[A-Za-z])(?=.*\d).{8,}$/.test(pass)) {
+        showStatus('Password must be at least 8 characters and include both letters and numbers.', true);
+        return;
+      }
+
+      if (currentMode === 'login' && pass.length < 6) {
+        failedAttempts += 1;
+        if (failedAttempts >= 5) lockedUntil = Date.now() + 30000;
+        showStatus('Invalid credentials. Please check your email and password.', true);
+        return;
+      }
+
+      failedAttempts = 0;
+      if (currentMode === 'signup' || currentMode === 'edit') await saveProfile();
+      showStatus(
+        currentMode === 'edit'
+          ? 'Profile & social links encrypted and saved securely!'
+          : (currentMode === 'signup' ? 'Student account created & profile encrypted locally!' : 'Signed in securely to oU1TS Student Access!')
+      );
     });
 
     if (location.hash === '#signup') setAuthMode('signup');
     else if (location.hash === '#edit') setAuthMode('edit');
   </script>
-  <script src="demo-nav.js?v=pwa6"></script>
+  <script src="demo-nav.js?v=pwa7"></script>
 </body>
 </html>

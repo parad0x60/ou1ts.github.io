@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ou1ts-pwa-v6';
+const CACHE_NAME = 'ou1ts-pwa-v7';
 const NETWORK_TIMEOUT_MS = 2500;
 const COOLDOWN_MS = 30000;
 
@@ -16,8 +16,8 @@ const CORE_ASSETS = [
   './guides.html',
   './about.html',
   './auth.html',
-  './demo-shared.css?v=pwa6',
-  './demo-nav.js?v=pwa6',
+  './demo-shared.css?v=pwa7',
+  './demo-nav.js?v=pwa7',
   './manifest.webmanifest',
   './icon-192.svg',
   './icon-512.svg'
