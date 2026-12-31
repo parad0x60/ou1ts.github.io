@@ -68,7 +68,7 @@
       loader.classList.add('active');
       setTimeout(() => {
         window.location.href = href;
-      }, 360);
+      }, window.innerWidth < 768 ? 180 : 320);
     }
   });
 
@@ -94,7 +94,8 @@
     });
 
     const colors = ['#e0f2fe', '#38bdf8', '#22d3ee', '#2dd4bf'];
-    const ambientCount = pw < 768 ? 32 : 52;
+    const isMobileViewport = pw < 768;
+    const ambientCount = isMobileViewport ? 22 : 52;
     const ambient = Array.from({ length: ambientCount }, () => ({
       x: Math.random() * pw,
       y: Math.random() * ph,
@@ -173,6 +174,10 @@
     }, { passive: true });
 
     function tickParticles() {
+      if (document.hidden) {
+        requestAnimationFrame(tickParticles);
+        return;
+      }
       pCtx.clearRect(0, 0, pw, ph);
 
       for (let i = 0; i < ambient.length; i++) {
@@ -218,18 +223,23 @@
         pCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         pCtx.fill();
 
-        // Connect nearby ambient particles near cursor
-        for (let j = i + 1; j < ambient.length; j++) {
-          const q = ambient[j];
-          const d2 = Math.hypot(p.x - q.x, p.y - q.y);
-          if (d2 < 95) {
-            pCtx.globalAlpha = (1 - d2 / 95) * 0.14;
-            pCtx.strokeStyle = '#38bdf8';
-            pCtx.lineWidth = 0.7;
-            pCtx.beginPath();
-            pCtx.moveTo(p.x, p.y);
-            pCtx.lineTo(q.x, q.y);
-            pCtx.stroke();
+        // Connect nearby ambient particles on larger screens
+        if (!isMobileViewport) {
+          for (let j = i + 1; j < ambient.length; j++) {
+            const q = ambient[j];
+            const dx2 = p.x - q.x;
+            const dy2 = p.y - q.y;
+            const d2Sq = dx2 * dx2 + dy2 * dy2;
+            if (d2Sq < 9025) {
+              const d2 = Math.sqrt(d2Sq);
+              pCtx.globalAlpha = (1 - d2 / 95) * 0.14;
+              pCtx.strokeStyle = '#38bdf8';
+              pCtx.lineWidth = 0.7;
+              pCtx.beginPath();
+              pCtx.moveTo(p.x, p.y);
+              pCtx.lineTo(q.x, q.y);
+              pCtx.stroke();
+            }
           }
         }
       }
@@ -381,4 +391,69 @@
     installWrap.classList.remove('show');
     try { sessionStorage.setItem('ou1ts_pwa_dismissed', '1'); } catch {}
   });
+
+  // 6. Client-Side Traffic Control, Rate Limiter & Crash-Protection Guard
+  const TrafficGuard = (() => {
+    const MAX_CONCURRENT = 4;
+    const TOKEN_CAPACITY = 12;
+    const REFILL_PER_SEC = 4;
+    let tokens = TOKEN_CAPACITY;
+    let lastRefill = Date.now();
+    let activeCount = 0;
+    const queue = [];
+
+    function refillTokens() {
+      const now = Date.now();
+      const elapsed = (now - lastRefill) / 1000;
+      if (elapsed > 0) {
+        tokens = Math.min(TOKEN_CAPACITY, tokens + elapsed * REFILL_PER_SEC);
+        lastRefill = now;
+      }
+    }
+
+    function drain() {
+      refillTokens();
+      while (activeCount < MAX_CONCURRENT && tokens >= 1 && queue.length > 0) {
+        const job = queue.shift();
+        tokens -= 1;
+        activeCount += 1;
+        Promise.resolve()
+          .then(job.fn)
+          .then(job.resolve, job.reject)
+          .finally(() => {
+            activeCount -= 1;
+            drain();
+          });
+      }
+      if (queue.length > 0) {
+        setTimeout(drain, 260);
+      }
+    }
+
+    function schedule(fn) {
+      return new Promise((resolve, reject) => {
+        if (queue.length >= 30) {
+          reject(new Error('Traffic queue full — please wait a moment.'));
+          return;
+        }
+        queue.push({ fn, resolve, reject });
+        drain();
+      });
+    }
+
+    // Prevent rapid double-submit / spam-click floods on forms & action buttons
+    let lastActionAt = 0;
+    document.addEventListener('submit', e => {
+      const now = Date.now();
+      if (now - lastActionAt < 800) {
+        e.preventDefault();
+        return;
+      }
+      lastActionAt = now;
+    }, true);
+
+    return { schedule };
+  })();
+
+  window.oU1TSTrafficGuard = TrafficGuard;
 })();

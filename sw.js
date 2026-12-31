@@ -1,4 +1,6 @@
-const CACHE_NAME = 'ou1ts-pwa-v2';
+const CACHE_NAME = 'ou1ts-pwa-v6';
+const NETWORK_TIMEOUT_MS = 2500;
+const COOLDOWN_MS = 30000;
 
 const CORE_ASSETS = [
   './',
@@ -14,12 +16,53 @@ const CORE_ASSETS = [
   './guides.html',
   './about.html',
   './auth.html',
-  './demo-shared.css?v=pwa2',
-  './demo-nav.js?v=pwa2',
+  './demo-shared.css?v=pwa6',
+  './demo-nav.js?v=pwa6',
   './manifest.webmanifest',
   './icon-192.svg',
   './icon-512.svg'
 ];
+
+// Traffic control state inside Service Worker: request deduplication + circuit breaker
+const inFlight = new Map();
+let circuitOpenUntil = 0;
+
+function fetchWithTimeout(request, timeoutMs) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  return fetch(request, { signal: controller.signal }).finally(() => clearTimeout(timer));
+}
+
+function deduplicatedNetworkFetch(request) {
+  const now = Date.now();
+  if (now < circuitOpenUntil) {
+    return Promise.reject(new Error('Circuit breaker open'));
+  }
+
+  const key = request.url;
+  if (inFlight.has(key)) {
+    return inFlight.get(key).then(res => res.clone());
+  }
+
+  const promise = fetchWithTimeout(request, NETWORK_TIMEOUT_MS)
+    .then(res => {
+      if (res.status === 429 || res.status >= 500) {
+        circuitOpenUntil = Date.now() + COOLDOWN_MS;
+        throw new Error(`Origin overloaded: ${res.status}`);
+      }
+      if (res && res.status === 200) {
+        const copy = res.clone();
+        caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+      }
+      return res;
+    })
+    .finally(() => {
+      inFlight.delete(key);
+    });
+
+  inFlight.set(key, promise);
+  return promise.then(res => res.clone());
+}
 
 self.addEventListener('install', event => {
   event.waitUntil(
@@ -29,9 +72,9 @@ self.addEventListener('install', event => {
 
 self.addEventListener('activate', event => {
   event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)))
-    ).then(() => self.clients.claim())
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))))
+      .then(() => self.clients.claim())
   );
 });
 
@@ -40,33 +83,16 @@ self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first for HTML pages so updates appear immediately when online
-  if (event.request.mode === 'navigate' || url.pathname.endsWith('.html')) {
-    event.respondWith(
-      fetch(event.request)
-        .then(res => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
-          return res;
-        })
-        .catch(() => caches.match(event.request).then(cached => cached || caches.match('./index.html')))
-    );
-    return;
-  }
-
-  // Cache-first with background refresh for CSS, JS, images, and icons
+  // Stale-while-revalidate for HTML & assets: instant response under heavy traffic,
+  // deduplicated background refresh with timeout & 429/5xx circuit breaker.
   event.respondWith(
     caches.match(event.request).then(cached => {
-      const networkFetch = fetch(event.request)
-        .then(res => {
-          if (res && res.status === 200) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
-          }
-          return res;
-        })
-        .catch(() => cached);
-      return cached || networkFetch;
+      const bgUpdate = deduplicatedNetworkFetch(event.request).catch(() => null);
+      if (cached) {
+        event.waitUntil(bgUpdate);
+        return cached;
+      }
+      return bgUpdate.then(res => res || caches.match('./index.html'));
     })
   );
 });
