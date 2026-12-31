@@ -409,10 +409,32 @@
 
   const bottomMoreBtn = document.getElementById('mobileBottomMoreBtn');
   const mobileDrawer = document.getElementById('mobileDrawer');
+  const topMobileBtn = document.getElementById('mobileBtn');
   if (bottomMoreBtn && mobileDrawer) {
-    bottomMoreBtn.addEventListener('click', () => {
-      mobileDrawer.classList.toggle('open');
-      bottomMoreBtn.classList.toggle('active', mobileDrawer.classList.contains('open'));
+    const closeMenu = () => {
+      mobileDrawer.classList.remove('open');
+      bottomMoreBtn.classList.remove('active');
+    };
+
+    bottomMoreBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      const willOpen = !mobileDrawer.classList.contains('open');
+      mobileDrawer.classList.toggle('open', willOpen);
+      bottomMoreBtn.classList.toggle('active', willOpen);
+    });
+
+    document.addEventListener('click', e => {
+      if (!mobileDrawer.classList.contains('open')) return;
+      if (mobileDrawer.contains(e.target) || bottomMoreBtn.contains(e.target) || (topMobileBtn && topMobileBtn.contains(e.target))) {
+        return;
+      }
+      closeMenu();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) {
+        closeMenu();
+      }
     });
   }
 

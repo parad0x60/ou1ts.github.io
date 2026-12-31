@@ -33,6 +33,7 @@ body {
   position: relative;
   min-height: 100vh;
   min-height: 100dvh;
+  padding-top: 63px;
   overflow-x: clip;
   display: flex;
   flex-direction: column;
@@ -136,24 +137,28 @@ main, header, .announce-bar {
 }
 
 .navbar {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
   z-index: 50;
-  background: rgba(7, 19, 41, 0.92);
-  backdrop-filter: blur(16px);
+  background: rgba(7, 19, 41, 0.96);
   border-bottom: 1px solid var(--border);
   transition: none;
 }
 
 .navbar.scrolled {
   top: 0;
+  left: 0;
+  right: 0;
   width: 100%;
   max-width: none;
   margin: 0;
   border-radius: 0;
-  border-bottom: 1px solid rgba(56, 189, 248, 0.28);
-  background: rgba(8, 22, 48, 0.96);
-  box-shadow: 0 8px 24px rgba(2, 8, 23, 0.45);
+  border-bottom: 1px solid var(--border);
+  background: rgba(7, 19, 41, 0.96);
+  box-shadow: none;
 }
 
 .nav-inner {
@@ -990,5 +995,11 @@ html, body {
   .wrap { padding: 0 16px; }
   .hero { padding: 48px 0 32px !important; }
   .info-card { padding: 18px; }
-  .navbar.scrolled { width: calc(100% - 16px); border-radius: 12px; }
+}
+
+/* Student Login / Access Disabled */
+.nav-actions a[href^="auth.html"],
+.mobile-drawer a[href^="auth.html"],
+.hero a[href^="auth.html"] {
+  display: none !important;
 }
