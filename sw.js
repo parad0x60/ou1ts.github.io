@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ou1ts-pwa-v12';
+const CACHE_NAME = 'ou1ts-pwa-v13';
 const NETWORK_TIMEOUT_MS = 2500;
 const COOLDOWN_MS = 30000;
 
