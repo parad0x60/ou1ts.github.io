@@ -438,6 +438,62 @@
     });
   }
 
+  // 5b. Global Top-Right Search Bar across all pages
+  const navActions = document.querySelector('#navbar .nav-actions');
+  if (navActions && !document.getElementById('demoNavSearch')) {
+    const searchWrap = document.createElement('div');
+    searchWrap.className = 'demo-search-wrap';
+    searchWrap.innerHTML = `
+      <svg class="demo-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="search" id="demoNavSearch" class="demo-search-input" placeholder="Search oU1TS..." autocomplete="off" aria-label="Search oU1TS" />
+      <div class="demo-search-results" id="demoSearchResults"></div>
+    `;
+    navActions.prepend(searchWrap);
+
+    const SEARCH_INDEX = [
+      { title: 'Home', cat: 'Page', url: 'index.html' },
+      { title: 'Portals', cat: 'Page', url: 'portals.html' },
+      { title: 'Project Hub', cat: 'Portal', url: 'portals.html' },
+      { title: 'Bus Tracker', cat: 'Portal', url: 'portals.html' },
+      { title: 'Academic Calendar & Scheduler', cat: 'Portal', url: 'portals.html' },
+      { title: 'Blood Donation', cat: 'Portal', url: 'portals.html' },
+      { title: 'Collab Lounge oU1TS', cat: 'Portal', url: 'portals.html' },
+      { title: 'Resale Hub', cat: 'Portal', url: 'portals.html' },
+      { title: 'oU1TS Publications / Wiki', cat: 'Portal', url: 'wiki.html' },
+      { title: 'Question Bank (CSE, EEE, BBA, Civil, English, Pharmacy, Law)', cat: 'Page', url: 'qbank.html' },
+      { title: 'UITS Course Mastery', cat: 'Page', url: 'course-mastery.html' },
+      { title: 'Events & Write-ups', cat: 'Page', url: 'events.html' },
+      { title: 'oU1TS Community (CP, Web Dev, Cyber Security, Game Dev)', cat: 'Page', url: 'clubs.html' },
+      { title: 'Achievements', cat: 'Page', url: 'achievements.html' },
+      { title: 'Careers & Job Hunters', cat: 'Page', url: 'careers.html' },
+      { title: 'Student Guides', cat: 'Page', url: 'guides.html' },
+      { title: 'About oU1TS', cat: 'Page', url: 'about.html' }
+    ];
+
+    const searchInput = document.getElementById('demoNavSearch');
+    const searchResults = document.getElementById('demoSearchResults');
+
+    function renderSearch(q) {
+      const term = q.trim().toLowerCase();
+      if (!term) {
+        searchResults.classList.remove('open');
+        searchResults.innerHTML = '';
+        return;
+      }
+      const matches = SEARCH_INDEX.filter(i => i.title.toLowerCase().includes(term) || i.cat.toLowerCase().includes(term)).slice(0, 7);
+      searchResults.innerHTML = matches.length
+        ? matches.map(m => `<a class="demo-search-item" href="${m.url}"><strong>${m.title}</strong><span>${m.cat}</span></a>`).join('')
+        : '<div class="demo-search-item" style="color: var(--ink-muted);">No matching sections found</div>';
+      searchResults.classList.add('open');
+    }
+
+    searchInput.addEventListener('input', e => renderSearch(e.target.value));
+    searchInput.addEventListener('focus', e => { if (e.target.value.trim()) renderSearch(e.target.value); });
+    document.addEventListener('click', e => {
+      if (!e.target.closest('.demo-search-wrap')) searchResults.classList.remove('open');
+    });
+  }
+
   let deferredPrompt = null;
   const installWrap = document.createElement('div');
   installWrap.className = 'pwa-install-wrap';
